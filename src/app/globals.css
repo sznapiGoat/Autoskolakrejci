@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+/* Nízké okno (notebook s lištami) a hodně nízké (telefon na šířku, malý telefon), hlídá je lepivé měřítko */
+@custom-variant nizke (@media (max-height: 820px));
+@custom-variant nizouci {
+  @media (max-height: 559px), (max-width: 767px) and (max-height: 599px) {
+    @slot;
+  }
+}
+
 /*
   Barvy jsou změřené z vozového parku:
   červená = plachta Iveca a karoserie Fabií, modrá = tabulka L na autech.

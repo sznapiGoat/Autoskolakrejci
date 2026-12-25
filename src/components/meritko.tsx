@@ -25,6 +25,9 @@ const STOP = 170;
 const PRIJEZD = 120;
 const ODJEZD = 40;
 
+/** Telefon na šířku a hodně malý telefon: sekce se do okna nevejde, takže se nelepí a skupiny se jen přepínají. Stejná hranice jako varianta `nizouci`. */
+const bezLepeni = () => window.matchMedia("(max-height: 559px), (max-width: 767px) and (max-height: 599px)").matches;
+
 const pct = (x: number) => `${((x - VB_X) / VB_W) * 100}%`;
 const metry = (n: number) => n.toLocaleString("cs-CZ", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -39,6 +42,7 @@ export function Meritko({ ceny }: Props) {
 
   const { scrollYProgress } = useScroll({ target: sekce, offset: ["start start", "end end"] });
   useMotionValueEvent(scrollYProgress, "change", (p) => {
+    if (bezLepeni()) return;
     const i = Math.min(n - 1, Math.max(0, Math.floor(p * n)));
     setAktivni((a) => (a === i ? a : i));
   });
@@ -63,6 +67,7 @@ export function Meritko({ ceny }: Props) {
   const skoc = (i: number) => {
     const el = sekce.current;
     if (!el) return;
+    if (bezLepeni()) return setAktivni(i);
     const top = el.getBoundingClientRect().top + window.scrollY;
     const rozsah = el.offsetHeight - window.innerHeight;
     window.scrollTo({ top: top + ((i + 0.5) / n) * rozsah, behavior: "instant" });
@@ -88,16 +93,16 @@ export function Meritko({ ceny }: Props) {
     <section
       ref={sekce}
       aria-labelledby="meritko-nadpis"
-      className="relative bg-white"
+      className="relative bg-white nizouci:h-auto!"
       style={{ height: `${n * 45 + 100}svh` }}
     >
-      <div className="sticky top-16 flex h-[calc(100svh-4rem)] flex-col md:top-[72px] md:h-[calc(100svh-72px)]">
-        <div className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col px-4 pt-8 md:px-8 md:pt-12">
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <h2 id="meritko-nadpis" className="max-w-[16ch] text-[clamp(2rem,4.6vw,3.6rem)] font-extrabold leading-[1.02] tracking-[-0.02em]">
+      <div className="sticky top-16 flex h-[calc(100svh-4rem)] flex-col md:top-[72px] md:h-[calc(100svh-72px)] nizouci:static nizouci:h-auto">
+        <div className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col px-4 pt-8 md:px-8 md:pt-12 nizke:pt-5">
+          <div className="flex flex-col gap-6 nizke:gap-4 md:flex-row md:items-end md:justify-between">
+            <h2 id="meritko-nadpis" className="max-w-[16ch] text-[clamp(2rem,4.6vw,3.6rem)] font-extrabold leading-[1.02] tracking-[-0.02em] nizke:max-w-none nizke:text-[clamp(1.5rem,3vw,2.4rem)]">
               Šest skupin. Ve&nbsp;skutečném měřítku.
             </h2>
-            <div role="tablist" aria-label="Skupiny řidičského oprávnění" className="flex flex-wrap gap-1.5">
+            <div role="tablist" aria-label="Skupiny řidičského oprávnění" className="flex flex-wrap gap-1.5 md:shrink-0 md:flex-nowrap">
               {SKUPINY.map((g, i) => (
                 <button
                   key={g.id}
@@ -113,7 +118,8 @@ export function Meritko({ ceny }: Props) {
           </div>
 
           {/* Plátno */}
-          <div className="relative mt-8 md:mt-12">
+          {/* šířku drží i výška okna, aby se pod plátno vždycky vešly údaje o skupině */}
+          <div className="relative mx-auto mt-8 w-full md:mt-12 md:max-w-[calc((100svh-520px)*3.87)] nizke:mt-10 md:nizke:max-w-[calc((100svh-400px)*3.87)] nizouci:max-w-none!">
             <svg
               viewBox={`${VB_X} ${VB_Y} ${VB_W} ${VB_H}`}
               className="block w-full overflow-visible"
@@ -200,17 +206,17 @@ export function Meritko({ ceny }: Props) {
           </div>
 
           {/* Údaje o skupině */}
-          <div className="mt-12 flex-1 md:mt-14">
+          <div className="mt-12 flex-1 md:mt-14 nizke:mt-7 md:nizke:mt-9">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={s.id}
                 initial={klid ? { opacity: 0 } : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0, transition: { duration: 0.22, ease } }}
                 exit={{ opacity: 0, transition: { duration: 0.1 } }}
-                className="grid gap-x-10 gap-y-6 md:grid-cols-[auto_1fr_auto] md:items-start"
+                className="grid gap-x-10 gap-y-6 nizke:gap-y-3 lg:grid-cols-[auto_1fr_auto] lg:items-start"
               >
                 <div className="flex items-center gap-4">
-                  <span className="flex h-16 min-w-16 items-center justify-center rounded-[4px] bg-plate px-3 font-mono text-3xl font-bold text-white md:h-20 md:min-w-20 md:text-4xl">
+                  <span className="flex h-16 min-w-16 items-center justify-center rounded-[4px] bg-plate px-3 font-mono text-3xl font-bold text-white md:h-20 md:min-w-20 md:text-4xl nizke:h-14 nizke:min-w-14 nizke:text-2xl">
                     {s.kod}
                   </span>
                   <div>
@@ -219,18 +225,18 @@ export function Meritko({ ceny }: Props) {
                   </div>
                 </div>
 
-                <dl className="grid grid-cols-2 gap-x-8 gap-y-3 text-[0.95rem] sm:grid-cols-4 md:pt-1">
+                <dl className="grid grid-cols-2 gap-x-8 gap-y-3 text-[0.95rem] sm:grid-cols-4 lg:pt-1">
                   <Udaj nazev="Věk" hodnota={`od ${s.vek} let`} />
                   <Udaj nazev="Předchozí skupina" hodnota={s.podminka ?? "není potřeba"} />
                   <Udaj nazev="Výcvik" hodnota={s.jizdy} />
                   <Udaj nazev="Zkouška" hodnota={s.zkouska} />
                 </dl>
 
-                <div className="flex items-end justify-between gap-6 border-t border-line pt-4 md:flex-col md:items-end md:border-0 md:pt-0">
+                <div className="flex items-end justify-between gap-4 border-t border-line pt-4 nizke:pt-3 lg:flex-col lg:items-end lg:border-0 lg:pt-0">
                   {ceny[s.id] != null && (
-                    <p className="md:text-right">
+                    <p className="lg:text-right">
                       <span className="block font-mono text-xs text-muted">kurz od</span>
-                      <span className="tnum font-mono text-2xl font-semibold">
+                      <span className="tnum font-mono text-2xl font-semibold whitespace-nowrap">
                         {ceny[s.id]!.toLocaleString("cs-CZ")} Kč
                       </span>
                     </p>
@@ -246,7 +252,7 @@ export function Meritko({ ceny }: Props) {
             </AnimatePresence>
           </div>
 
-          <p className="pb-5 text-xs text-muted">
+          <p className="pt-3 pb-5 text-xs text-muted nizke:pb-3 max-md:nizke:hidden max-md:nizouci:block!">
             Délky jsou orientační, podle vozidel, na kterých se u nás jezdí. Traktor je ilustrační.
           </p>
         </div>

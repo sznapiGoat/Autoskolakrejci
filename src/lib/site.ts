@@ -14,7 +14,7 @@ export const SITE = {
   shortName: "Autoškola Krejčí",
   owner: "Rostislav Krejčí",
   ico: "634 27 630",
-  phone: "608 82 08 82",
+  phone: "608 820 882",
   phoneHref: "tel:+420608820882",
   smsHref: "sms:+420608820882",
   email: "autoskola@rokr.cz",

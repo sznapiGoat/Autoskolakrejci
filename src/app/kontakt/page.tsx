@@ -8,7 +8,7 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = {
   title: { absolute: "Kontakt | Autoškola Krejčí, Bráfova 16/2, Třebíč" },
   description:
-    "Autoškola Rostislav Krejčí, Bráfova 16/2, Třebíč. Telefon 608 82 08 82, e-mail autoskola@rokr.cz. Úřední hodiny ve středu 14:00 až 15:00, jindy po domluvě.",
+    "Autoškola Rostislav Krejčí, Bráfova 16/2, Třebíč. Telefon 608 820 882, e-mail autoskola@rokr.cz. Úřední hodiny ve středu 14:00 až 15:00, jindy po domluvě.",
   alternates: { canonical: "/kontakt" },
 };
 

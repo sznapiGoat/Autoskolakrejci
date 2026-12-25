@@ -76,7 +76,7 @@ export default async function Home() {
                 <span className="text-white/85">Od osobáku po autobus.</span>
               </h1>
               <p className="nastup mt-5 max-w-[52ch] leading-relaxed text-white/85 [--i:1] md:mt-8 md:text-lg">
-                Malá autoškola, kde vás většinou učí přímo majitel Rostislav Krejčí. Individuální kurz na auto začnete kdykoli,
+                Většinou vás učí přímo majitel Rostislav Krejčí. Individuální kurz na auto začnete kdykoli,
                 klasický zhruba každé dva až tři měsíce.
               </p>
               <div className="nastup mt-6 flex flex-wrap items-center gap-x-7 gap-y-4 [--i:2] md:mt-7">

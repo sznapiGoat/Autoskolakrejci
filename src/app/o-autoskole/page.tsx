@@ -8,7 +8,7 @@ import { SITE } from "@/lib/site";
 export const metadata: Metadata = {
   title: "O autoškole Rostislava Krejčího",
   description:
-    "Rostislav Krejčí, majitel autoškoly a školicího střediska řidičů v Třebíči. Malá autoškola, instruktoři jsou současní nebo bývalí řidiči z povolání.",
+    "Rostislav Krejčí, majitel autoškoly a školicího střediska řidičů v Třebíči. Instruktoři jsou současní nebo bývalí řidiči z povolání.",
   alternates: { canonical: "/o-autoskole" },
 };
 
@@ -68,7 +68,7 @@ export default function OAutoskole() {
                 autobusy.
               </p>
               <p>
-                Jsme malá autoškola. Výuku i výcvik vede většinou Rostislav Krejčí, podle potřeby pomáhají kolegové.
+                Výuku i výcvik vede většinou Rostislav Krejčí, podle potřeby pomáhají kolegové.
               </p>
             </div>
 
