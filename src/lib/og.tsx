@@ -110,7 +110,7 @@ export async function ogObrazek({
             <div style={{ display: "flex", alignItems: "center", width: sirka, marginBottom: 10 }}>
               <div style={{ width: 2, height: 16, background: PLATE }} />
               <div style={{ flex: 1, height: 2, background: PLATE }} />
-              <span style={{ fontFamily: "Overpass Mono", fontSize: 22, color: PLATE, padding: "0 12px" }}>cca {delka} m</span>
+              <span style={{ fontFamily: "Overpass", fontSize: 22, color: PLATE, padding: "0 12px" }}>cca {delka} m</span>
               <div style={{ flex: 1, height: 2, background: PLATE }} />
               <div style={{ width: 2, height: 16, background: PLATE }} />
             </div>

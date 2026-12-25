@@ -43,9 +43,9 @@
   --color-glass: var(--glass);
   --color-asphalt: var(--asphalt);
 
-  --font-sans: var(--font-atkinson);
+  --font-sans: var(--font-cislice), var(--font-atkinson);
   --font-display: var(--font-overpass);
-  --font-mono: var(--font-overpass-mono);
+  --font-mono: var(--font-cislice), var(--font-overpass-mono);
 
   --ease-drive: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -63,7 +63,7 @@ html {
 body {
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-atkinson), system-ui, sans-serif;
+  font-family: var(--font-cislice), var(--font-atkinson), system-ui, sans-serif;
   font-feature-settings: "kern", "liga";
   -webkit-font-smoothing: antialiased;
 }

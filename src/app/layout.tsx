@@ -1,6 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible_Next, Overpass, Overpass_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { Hlavicka } from "@/components/hlavicka";
 import { Lista } from "@/components/lista";
 import { Paticka } from "@/components/paticka";
@@ -30,6 +31,15 @@ const overpassMono = Overpass_Mono({
   preload: false,
 });
 
+// Číslice 0 až 9 z písma Overpass. Atkinson i Overpass Mono mají nulu přeškrtnutou a jinou nenabízejí.
+const cislice = localFont({
+  src: "../fonts/overpass-cislice.woff2",
+  variable: "--font-cislice",
+  weight: "100 900",
+  adjustFontFallback: false,
+  declarations: [{ prop: "unicode-range", value: "U+30-39" }],
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   robots: INDEXOVAT ? undefined : { index: false, follow: false },
@@ -55,7 +65,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const ceny = Object.fromEntries(SKUPINY.map((s) => [s.id, cenaSkupiny(cenik, s.id)]));
 
   return (
-    <html lang="cs" className={`${overpass.variable} ${atkinson.variable} ${overpassMono.variable} antialiased`}>
+    <html lang="cs" className={`${overpass.variable} ${atkinson.variable} ${cislice.variable} ${overpassMono.variable} antialiased`}>
       <body className="flex min-h-svh flex-col">
         <Lista />
         <Hlavicka ceny={ceny} pristiB={terminB.kratce} />
