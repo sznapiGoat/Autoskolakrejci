@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Cesta, type Zastavka } from "@/components/cesta";
 import { Kolona } from "@/components/kolona";
+import { Ikona } from "@/components/ikony";
 import { AUTOSKOLA, JsonLd } from "@/components/json-ld";
 import { Meritko } from "@/components/meritko";
 import { cenaSkupiny, getCenik, kc, POPLATKY } from "@/lib/cenik";
@@ -13,33 +14,38 @@ import { skupina, SKUPINY } from "@/lib/skupiny";
 const ZASTAVKY: Zastavka[] = [
   {
     nazev: "Přihláška",
+    ikona: "prihlaska",
     text: "Online přes Moje autoškola, na papíře, nebo osobně ve středu odpoledne v učebně.",
   },
   {
     nazev: "Lékař",
+    ikona: "lekar",
     text: "Posudek o zdravotní způsobilosti od vašeho praktického lékaře.",
   },
   {
     nazev: "Teorie",
+    ikona: "znacka",
     text: "Výklad v učebně, ve středu od 15:00. Doma elektronická učebnice a testy.",
   },
   {
     nazev: "Jízdy",
+    ikona: "volant",
     text: "S instruktorem v cvičném voze. Pro skupinu B 28 hodin, k tomu trenažér.",
   },
   {
     nazev: "Zkouška",
+    ikona: "prukaz",
     text: "Test a jízda, u C, CE a D navíc ovládání a údržba vozidla.",
   },
 ];
 
 /** Obsah kurzu B podle ceníku a stránky Ceník, nic navíc. */
 const V_CENE = [
-  ["28 hodin jízd", "Výcvik s instruktorem v cvičném voze."],
-  ["Teorie a údržba", "Výklad v učebně na Bráfově a praktická údržba vozidla."],
-  ["Učebnice", "Tištěná, dostanete ji ke kurzu."],
-  ["Online studovna", "Elektronická učebnice, výuková videa a testy. Instruktor vidí výsledky a ví, co s vámi probrat."],
-  ["Zkouška", "Test i závěrečná jízda."],
+  ["volant", "28 hodin jízd", "Výcvik s instruktorem v cvičném voze."],
+  ["znacka", "Teorie a údržba", "Výklad v učebně na Bráfově a praktická údržba vozidla."],
+  ["kniha", "Učebnice", "Tištěná, dostanete ji ke kurzu."],
+  ["notebook", "Online studovna", "Elektronická učebnice, výuková videa a testy. Instruktor vidí výsledky a ví, co s vámi probrat."],
+  ["prukaz", "Zkouška", "Test i závěrečná jízda."],
 ] as const;
 
 export default async function Home() {
@@ -181,9 +187,12 @@ export default async function Home() {
               </div>
             </div>
             <dl className="divide-y divide-line border-y-2 border-ink lg:col-span-7">
-              {V_CENE.map(([nazev, text]) => (
-                <div key={nazev} className="grid gap-1 py-5 sm:grid-cols-[13rem_1fr] sm:gap-6">
-                  <dt className="text-lg font-bold">{nazev}</dt>
+              {V_CENE.map(([ikona, nazev, text]) => (
+                <div key={nazev} className="ikona-radek grid grid-cols-[3rem_1fr] items-center gap-x-5 gap-y-1 py-4 sm:grid-cols-[3rem_11rem_1fr] sm:gap-x-6">
+                  <dt className="contents text-lg font-bold">
+                    <Ikona id={ikona} className="size-12 max-sm:row-span-2" />
+                    <span>{nazev}</span>
+                  </dt>
                   <dd className="leading-relaxed text-ink-2">{text}</dd>
                 </div>
               ))}

@@ -3,9 +3,10 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { TVARY } from "@/lib/tvary";
+import { Ikona, type IkonaId } from "./ikony";
 import { Vozidlo } from "./vozidla";
 
-export type Zastavka = { nazev: string; text: string };
+export type Zastavka = { nazev: string; ikona: IkonaId; text: string };
 
 /** Silnice se zastávkami. Fabia po ní projede podle toho, kam jste dočetli. */
 export function Cesta({ zastavky }: { zastavky: Zastavka[] }) {
@@ -21,7 +22,8 @@ export function Cesta({ zastavky }: { zastavky: Zastavka[] }) {
     <div ref={ref}>
       {/* desktop: vodorovná silnice */}
       <div className="relative hidden md:block">
-        <div className="relative h-[72px]">
+        {/* obal auta při jízdě vyčnívá doprava, bez ořezu by se stránka posouvala do strany */}
+        <div className="relative h-[72px] overflow-x-clip">
           <motion.div
             className="absolute right-[96px] bottom-[14px] left-0"
             style={{ x: klid ? "100%" : x }}
@@ -43,12 +45,13 @@ export function Cesta({ zastavky }: { zastavky: Zastavka[] }) {
         </div>
         <ol className="grid grid-cols-5">
           {zastavky.map((z, i) => (
-            <li key={z.nazev} className="relative pt-8 pr-6">
+            <li key={z.nazev} className="ikona-radek relative pt-9 pr-6">
               <span
                 className="absolute top-0 left-0 h-6 w-[3px] bg-red"
                 style={i === zastavky.length - 1 ? { left: "auto", right: 0 } : undefined}
                 aria-hidden
               />
+              <Ikona id={z.ikona} className={`mb-4 size-14 ${i === zastavky.length - 1 ? "ml-auto" : ""}`} />
               <h3 className={`text-xl font-extrabold tracking-tight ${i === zastavky.length - 1 ? "text-right" : ""}`}>
                 {z.nazev}
               </h3>
@@ -68,10 +71,13 @@ export function Cesta({ zastavky }: { zastavky: Zastavka[] }) {
           style={{ scaleY: klid ? 1 : hladce }}
         />
         {zastavky.map((z) => (
-          <li key={z.nazev} className="relative pb-8 last:pb-0">
+          <li key={z.nazev} className="relative grid grid-cols-[3rem_1fr] gap-x-4 pb-8 last:pb-0">
             <span className="absolute top-1.5 -left-[33px] size-[15px] rounded-full border-[3px] border-red bg-white" aria-hidden />
-            <h3 className="text-xl font-extrabold tracking-tight">{z.nazev}</h3>
-            <p className="mt-1.5 leading-relaxed text-ink-2">{z.text}</p>
+            <Ikona id={z.ikona} className="size-12" />
+            <div>
+              <h3 className="text-xl font-extrabold tracking-tight">{z.nazev}</h3>
+              <p className="mt-1.5 leading-relaxed text-ink-2">{z.text}</p>
+            </div>
           </li>
         ))}
       </ol>
