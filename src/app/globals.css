@@ -77,10 +77,11 @@ h3 {
   outline-offset: 3px;
 }
 
-/* Stisk tlačítka: barva plynule, při zmáčknutí se lehce zamáčkne */
+/* Stisk tlačítka: barvy plynule, při zmáčknutí se lehce zamáčkne */
 .stisk {
   transition:
     background-color 150ms,
+    border-color 150ms,
     color 150ms,
     transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -108,22 +109,48 @@ h3 {
     overflow: clip;
     opacity: 0;
     transition:
-      block-size 260ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 200ms,
-      content-visibility 260ms allow-discrete;
+      block-size 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 120ms,
+      content-visibility 180ms allow-discrete;
   }
   .dotaz[open]::details-content {
+    transition-duration: 260ms, 200ms, 260ms;
     block-size: auto;
     opacity: 1;
   }
 }
 
-/* Rozbalení panelu Kurzy a ceny v hlavičce */
-@keyframes panel {
-  from {
+/* Panel v hlavičce, mobilní menu a prohlížeč fotek. Přechod jde na rozdíl od keyframes kdykoli přerušit, zavírá se rychleji. */
+.vrstva {
+  transition:
+    opacity 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    overlay 120ms allow-discrete,
+    display 120ms allow-discrete;
+}
+.vrstva[hidden],
+dialog.vrstva:not([open]) {
+  opacity: 0;
+}
+.vrstva:not([hidden], dialog:not([open])) {
+  transition-duration: 180ms;
+  @starting-style {
     opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vrstva-shora[hidden] {
     transform: translateY(-6px);
   }
+  .vrstva-shora:not([hidden]) {
+    @starting-style {
+      transform: translateY(-6px);
+    }
+  }
+}
+/* z klávesnice se panel otevírá hned, bez animace */
+button:focus-visible ~ .vrstva {
+  transition: none;
 }
 
 /* Kolona v hero: sada vozidel je dvakrát za sebou, posun o polovinu = plynulá smyčka */
@@ -149,11 +176,16 @@ h3 {
   animation: kolo linear infinite;
 }
 /* zastavit, když na kolonu míří myš nebo v ní je fokus, ať jde vozidlo vybrat */
-.kolona:hover .kolona-stopa,
-.kolona:hover .kolo-toci,
 .kolona:focus-within .kolona-stopa,
 .kolona:focus-within .kolo-toci {
   animation-play-state: paused;
+}
+/* jen skutečná myš, na dotyku by kolona po klepnutí zůstala stát */
+@media (hover: hover) and (pointer: fine) {
+  .kolona:hover .kolona-stopa,
+  .kolona:hover .kolo-toci {
+    animation-play-state: paused;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .kolona-stopa,

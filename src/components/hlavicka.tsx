@@ -128,7 +128,7 @@ export function Hlavicka({ ceny, pristiB }: Props) {
               <div
                 id={panelId}
                 hidden={!panel}
-                className="absolute inset-x-0 top-full border-b border-line bg-white shadow-[0_24px_40px_-24px_rgba(20,22,27,0.25)] motion-safe:animate-[panel_160ms_ease-out]"
+                className="vrstva vrstva-shora absolute inset-x-0 top-full border-b border-line bg-white shadow-[0_24px_40px_-24px_rgba(20,22,27,0.25)]"
               >
                 <div className="mx-auto grid max-w-[1320px] gap-10 px-8 pt-6 pb-8 xl:grid-cols-[1fr_17rem]">
                   <ul>
@@ -222,8 +222,8 @@ export function Hlavicka({ ceny, pristiB }: Props) {
       </header>
 
       {mobil && (
-        <div id="mobilni-menu" className="fixed inset-x-0 top-16 bottom-0 z-30 overflow-y-auto bg-paper lg:hidden">
-          <nav className="flex flex-col px-4 pt-6 pb-10" aria-label="Mobilní">
+        <div id="mobilni-menu" className="vrstva vrstva-shora fixed inset-x-0 top-16 bottom-0 z-30 overflow-y-auto bg-paper lg:hidden">
+          <nav className="flex flex-col px-4 pt-16 pb-10" aria-label="Mobilní">
             <p className="font-mono text-xs text-muted">Kurzy a ceny</p>
             <ul className="mt-2 border-t border-line">
               {SKUPINY.map((s) => (

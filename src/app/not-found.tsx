@@ -9,7 +9,7 @@ export default function NotFound() {
         Tudy cesta nevede.
       </h1>
       <p className="mt-5 max-w-[46ch] text-lg text-ink-2">Stránka neexistuje, nebo se přestěhovala. Zkuste to od začátku.</p>
-      <Link href="/" className="mt-8 inline-flex h-12 items-center rounded-[3px] bg-red px-6 font-bold text-white hover:bg-red-deep">
+      <Link href="/" className="stisk mt-8 inline-flex h-12 items-center rounded-[3px] bg-red px-6 font-bold text-white hover:bg-red-deep">
         Na úvod
       </Link>
     </section>

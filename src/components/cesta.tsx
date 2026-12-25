@@ -13,8 +13,8 @@ export function Cesta({ zastavky }: { zastavky: Zastavka[] }) {
   const klid = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.75", "end 0.55"] });
   const hladce = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
-  const left = useTransform(hladce, [0, 1], ["0%", "100%"]);
-  const x = useTransform(hladce, [0, 1], ["0%", "-100%"]);
+  // obal je široký jako silnice bez auta, posun o 100 % tak dojede přesně na konec
+  const x = useTransform(hladce, [0, 1], ["0%", "100%"]);
   const fabia = TVARY.fabia;
 
   return (
@@ -23,11 +23,11 @@ export function Cesta({ zastavky }: { zastavky: Zastavka[] }) {
       <div className="relative hidden md:block">
         <div className="relative h-[72px]">
           <motion.div
-            className="absolute bottom-[14px] w-[96px]"
-            style={klid ? { left: "100%", x: "-100%" } : { left, x }}
+            className="absolute right-[96px] bottom-[14px] left-0"
+            style={{ x: klid ? "100%" : x }}
             aria-hidden
           >
-            <svg viewBox={`-1 -18 ${fabia.delka + 2} 19`} className="block w-full overflow-visible">
+            <svg viewBox={`-1 -18 ${fabia.delka + 2} 19`} className="block w-[96px] overflow-visible">
               <Vozidlo id="fabia" />
             </svg>
           </motion.div>

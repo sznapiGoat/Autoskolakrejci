@@ -30,6 +30,11 @@ export function TabulkaL({ x, y, s }: Znacka) {
   );
 }
 
+/** Časy příjezdu a odjezdu. Karoserie i kola musí mít stejné, jinak by kola prokluzovala. */
+export const PRIJEZD_S = 0.8;
+export const ODJEZD_S = 0.35;
+export const ROZJEZD = [0.77, 0, 0.175, 1] as const;
+
 const obvod = (r: number) => 2 * Math.PI * r;
 
 export type Jizda = { prijezd: number; odjezd: number; klid: boolean };
@@ -41,8 +46,8 @@ function KoloV({ x, r, jizda, rychlost }: Kolo & { jizda: Jizda; rychlost?: numb
     ? {}
     : {
         enter: { rotate: -stupne(jizda.prijezd) },
-        rest: { rotate: 0, transition: { duration: 1.1, ease: [0.22, 1, 0.36, 1] } },
-        leave: { rotate: stupne(jizda.odjezd), transition: { duration: 0.6, ease: [0.55, 0, 1, 0.45] } },
+        rest: { rotate: 0, transition: { duration: PRIJEZD_S, ease: [0.22, 1, 0.36, 1] } },
+        leave: { rotate: stupne(jizda.odjezd), transition: { duration: ODJEZD_S, ease: ROZJEZD } },
       };
   return (
     <g transform={`translate(${x},${-r})`}>

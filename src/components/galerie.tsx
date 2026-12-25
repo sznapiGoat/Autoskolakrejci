@@ -27,7 +27,7 @@ export function Galerie({ fotky }: { fotky: Fotka[] }) {
             <button
               type="button"
               onClick={() => setI(n)}
-              className="relative block aspect-[16/9] w-full overflow-hidden rounded-[3px] bg-line"
+              className="stisk relative block aspect-[16/9] w-full overflow-hidden rounded-[3px] bg-line"
               aria-label={`Zvětšit: ${f.alt}`}
             >
               <Image src={f.src} alt={f.alt} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
@@ -44,7 +44,7 @@ export function Galerie({ fotky }: { fotky: Fotka[] }) {
           if (e.key === "ArrowLeft") posun(-1);
         }}
         onClick={(e) => e.target === e.currentTarget && setI(null)}
-        className="m-0 h-dvh max-h-none w-screen max-w-none bg-asphalt/95 p-0 text-white backdrop:bg-asphalt/80"
+        className="vrstva m-0 h-dvh max-h-none w-screen max-w-none bg-asphalt/95 p-0 text-white backdrop:bg-asphalt/80"
       >
         {i !== null && (
           <div className="flex h-full flex-col">

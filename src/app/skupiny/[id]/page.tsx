@@ -249,7 +249,7 @@ async function Detail({ params }: { params: PageProps<"/skupiny/[id]">["params"]
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-6">
-            <Link href="/prihlaska" className="inline-flex h-13 items-center rounded-[3px] bg-white px-7 text-lg font-bold text-red hover:bg-paper">
+            <Link href="/prihlaska" className="stisk inline-flex h-13 items-center rounded-[3px] bg-white px-7 text-lg font-bold text-red hover:bg-paper">
               Přihláška
             </Link>
             <a href={SITE.phoneHref} className="tnum font-mono text-xl font-semibold underline decoration-white/40 underline-offset-[6px] hover:decoration-white">

@@ -42,7 +42,7 @@ export function Mapa({
       <button
         type="button"
         onClick={() => setNactena(true)}
-        className="inline-flex h-11 items-center rounded-[3px] border-2 border-ink bg-white px-5 font-bold transition-colors hover:bg-ink hover:text-white"
+        className="inline-flex h-11 items-center rounded-[3px] border-2 border-ink bg-white px-5 font-bold stisk hover:bg-ink hover:text-white"
       >
         Zobrazit mapu
       </button>

@@ -10,12 +10,11 @@ import {
   useMotionValueEvent,
   useReducedMotion,
   useScroll,
-  useTransform,
   type Variants,
 } from "motion/react";
 import { SKUPINY } from "@/lib/skupiny";
 import { TVARY } from "@/lib/tvary";
-import { Obrys, Vozidlo } from "./vozidla";
+import { Obrys, ODJEZD_S, PRIJEZD_S, ROZJEZD, Vozidlo } from "./vozidla";
 
 // Plátno v decimetrech. Všechna vozidla stojí předkem na stopčáře.
 const VB_X = -4;
@@ -43,7 +42,6 @@ export function Meritko({ ceny }: Props) {
     const i = Math.min(n - 1, Math.max(0, Math.floor(p * n)));
     setAktivni((a) => (a === i ? a : i));
   });
-  const prubeh = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
   const s = SKUPINY[aktivni];
   const delka = TVARY[s.vozidlo].delka;
@@ -57,16 +55,17 @@ export function Meritko({ ceny }: Props) {
       kota.set(s.delka);
       return;
     }
-    const c = animate(kota, s.delka, { duration: 0.9, ease, delay: 0.35 });
+    const c = animate(kota, s.delka, { duration: 0.6, ease, delay: 0.15 });
     return () => c.stop();
   }, [s.delka, kota, klid]);
 
+  // Skok hned: plynulé rolování by cestou prohnalo všechna vozidla mezi tím.
   const skoc = (i: number) => {
     const el = sekce.current;
     if (!el) return;
     const top = el.getBoundingClientRect().top + window.scrollY;
     const rozsah = el.offsetHeight - window.innerHeight;
-    window.scrollTo({ top: top + ((i + 0.5) / n) * rozsah, behavior: klid ? "auto" : "smooth" });
+    window.scrollTo({ top: top + ((i + 0.5) / n) * rozsah, behavior: "instant" });
   };
 
   const jizda: Variants = klid
@@ -76,12 +75,12 @@ export function Meritko({ ceny }: Props) {
         rest: {
           x: 0,
           opacity: 1,
-          transition: { x: { duration: 1.1, ease }, opacity: { duration: 0.3 } },
+          transition: { x: { duration: PRIJEZD_S, ease }, opacity: { duration: 0.2 } },
         },
         leave: {
           x: ODJEZD,
           opacity: 0,
-          transition: { duration: 0.6, ease: [0.55, 0, 1, 0.45] },
+          transition: { duration: ODJEZD_S, ease: ROZJEZD },
         },
       };
 
@@ -105,7 +104,7 @@ export function Meritko({ ceny }: Props) {
                   role="tab"
                   aria-selected={i === aktivni}
                   onClick={() => skoc(i)}
-                  className="tnum h-10 min-w-12 rounded-[3px] border border-line-strong px-3 font-mono text-[0.95rem] font-semibold text-ink-2 transition-colors hover:border-ink hover:text-ink aria-selected:border-plate aria-selected:bg-plate aria-selected:text-white"
+                  className="tnum h-10 min-w-12 rounded-[3px] border border-line-strong px-3 font-mono text-[0.95rem] font-semibold text-ink-2 stisk hover:border-ink hover:text-ink aria-selected:border-plate aria-selected:bg-plate aria-selected:text-white"
                 >
                   {g.kod}
                 </button>
@@ -132,7 +131,7 @@ export function Meritko({ ceny }: Props) {
               <motion.g
                 key={`kota-${s.id}`}
                 initial={{ opacity: 0 }}
-                animate={{ opacity: 1, transition: { delay: klid ? 0 : 0.35 } }}
+                animate={{ opacity: 1, transition: { delay: klid ? 0 : 0.15 } }}
               >
                 <motion.path
                   d={`M${STOP - delka},-37.5 H${STOP}`}
@@ -140,7 +139,7 @@ export function Meritko({ ceny }: Props) {
                   strokeWidth={1.5}
                   vectorEffect="non-scaling-stroke"
                   initial={{ scaleX: klid ? 1 : 0 }}
-                  animate={{ scaleX: 1, transition: { duration: 0.9, ease, delay: klid ? 0 : 0.35 } }}
+                  animate={{ scaleX: 1, transition: { duration: 0.6, ease, delay: klid ? 0 : 0.15 } }}
                   style={{ transformBox: "fill-box", originX: 1 }}
                 />
                 <path
@@ -184,7 +183,7 @@ export function Meritko({ ceny }: Props) {
                 className="absolute -top-1 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-[3px] bg-white px-1.5 font-mono text-sm font-semibold text-plate md:text-base"
                 style={{ left: pct(STOP - delka / 2) }}
                 initial={{ opacity: 0 }}
-                animate={{ opacity: 1, transition: { delay: klid ? 0 : 0.35 } }}
+                animate={{ opacity: 1, transition: { delay: klid ? 0 : 0.15 } }}
               >
                 <span className="tnum">cca {kotaText} m</span>
               </motion.div>
@@ -206,8 +205,8 @@ export function Meritko({ ceny }: Props) {
               <motion.div
                 key={s.id}
                 initial={klid ? { opacity: 0 } : { opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0, transition: { duration: 0.35, ease } }}
-                exit={{ opacity: 0, transition: { duration: 0.15 } }}
+                animate={{ opacity: 1, y: 0, transition: { duration: 0.22, ease } }}
+                exit={{ opacity: 0, transition: { duration: 0.1 } }}
                 className="grid gap-x-10 gap-y-6 md:grid-cols-[auto_1fr_auto] md:items-start"
               >
                 <div className="flex items-center gap-4">
@@ -252,7 +251,7 @@ export function Meritko({ ceny }: Props) {
           </p>
         </div>
 
-        <motion.div aria-hidden className="absolute bottom-0 left-0 h-[3px] bg-plate" style={{ width: prubeh }} />
+        <motion.div aria-hidden className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-plate" style={{ scaleX: scrollYProgress }} />
       </div>
     </section>
   );
