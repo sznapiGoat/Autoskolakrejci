@@ -16,6 +16,7 @@ export const SITE = {
   ico: "634 27 630",
   phone: "608 82 08 82",
   phoneHref: "tel:+420608820882",
+  smsHref: "sms:+420608820882",
   email: "autoskola@rokr.cz",
   emailHref: "mailto:autoskola@rokr.cz",
   emailAlt: "rokr@razdva.cz",

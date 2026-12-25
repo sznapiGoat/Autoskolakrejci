@@ -33,6 +33,15 @@ const ZASTAVKY: Zastavka[] = [
   },
 ];
 
+/** Obsah kurzu B podle ceníku a stránky Ceník, nic navíc. */
+const V_CENE = [
+  ["28 hodin jízd", "Výcvik s instruktorem v cvičném voze."],
+  ["Teorie a údržba", "Výklad v učebně na Bráfově a praktická údržba vozidla."],
+  ["Učebnice", "Tištěná, dostanete ji ke kurzu."],
+  ["Online studovna", "Elektronická učebnice, výuková videa a testy. Instruktor vidí výsledky a ví, co s vámi probrat."],
+  ["Zkouška", "Test i závěrečná jízda."],
+] as const;
+
 export default async function Home() {
   const [cenik, terminB] = await Promise.all([getCenik(), getTerminB()]);
   const ceny = Object.fromEntries(SKUPINY.map((s) => [s.id, cenaSkupiny(cenik, s.id)]));
@@ -44,45 +53,45 @@ export default async function Home() {
   return (
     <>
       <JsonLd data={{ "@context": "https://schema.org", ...AUTOSKOLA }} />
-      {/* Úvod: skutečná fotka vozového parku přes celou první obrazovku, přes ni text. Fotka je zatím provizorní, než dorazí nová. */}
+      {/* Úvod: na počítači text přes fotku, na mobilu fotka nahoře a text pod ní, aby neležel přes auta. Fotka je zatím provizorní. */}
       <section>
-        <div className="relative isolate flex min-h-[calc(100svh-6.25rem)] items-end overflow-hidden bg-asphalt text-white md:min-h-[calc(100svh-6.8rem)]">
-          <Image
-            src="/foto/cela-flotila.jpg"
-            alt="Cvičná vozidla autoškoly na parkovišti: červená Fabia, stříbrná Fabia, Octavia, Iveco s plachtou a přívěsy"
-            fill
-            preload
-            sizes="100vw"
-            className="-z-10 object-cover object-[62%_62%] md:object-[15%_62%]"
-          />
-          <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-asphalt/85 via-asphalt/35 to-transparent md:bg-gradient-to-r md:from-asphalt/60 md:via-asphalt/20 md:to-transparent" />
+        <div className="relative isolate flex flex-col overflow-hidden bg-asphalt text-white md:min-h-[calc(100svh-6.8rem)] md:justify-end">
+          <div className="relative h-[36svh] min-h-48 md:absolute md:inset-0 md:-z-10 md:h-auto">
+            <Image
+              src="/foto/cela-flotila.jpg"
+              alt="Cvičná vozidla autoškoly na parkovišti: červená Fabia, stříbrná Fabia, Octavia, Iveco s plachtou a přívěsy"
+              fill
+              preload
+              sizes="(min-width: 768px) max(100vw, 178vh), 140vw"
+              className="object-cover object-[66%_80%] md:object-[58%_62%] lg:object-[15%_62%]"
+            />
+            <div aria-hidden className="absolute inset-0 hidden bg-gradient-to-r from-asphalt/60 via-asphalt/20 to-transparent md:block" />
+          </div>
           {/* text drží úzký sloupec vlevo, ať nezasahuje do vozidel na fotce */}
-          <div className="mx-auto w-full max-w-[1320px] px-4 pt-16 pb-8 [text-shadow:0_1px_14px_rgba(20,22,27,0.5)] md:px-8 md:pt-24 md:pb-14">
+          <div className="mx-auto w-full max-w-[1320px] px-4 pt-7 pb-9 md:px-8 md:pt-24 md:pb-14 md:[text-shadow:0_1px_14px_rgba(20,22,27,0.5)]">
             <div className="md:max-w-[30rem] xl:max-w-[34rem]">
-              <h1 className="text-[clamp(2.3rem,4.6vw,4.2rem)] font-extrabold leading-[0.98] tracking-[-0.03em]">
+              <h1 className="nastup text-[clamp(2.3rem,4.6vw,4.2rem)] font-extrabold leading-[0.98] tracking-[-0.03em]">
                 Řidičák v&nbsp;Třebíči.
                 <br />
                 <span className="text-white/85">Od osobáku po autobus.</span>
               </h1>
-              <div className="mt-6 flex flex-col gap-6 md:mt-8 md:gap-7">
-                <p className="max-w-[52ch] leading-relaxed text-white/85 md:text-lg">
-                  Kurzy na auto začínají zhruba každé dva až tři měsíce, individuální kdykoli. Učíme i přívěsy, nákladní auta,
-                  autobusy a traktory.
-                </p>
-                <div className="flex shrink-0 flex-wrap items-center gap-x-7 gap-y-4">
-                  <Link
-                    href="/prihlaska"
-                    className="inline-flex h-13 items-center rounded-[3px] bg-red px-7 text-lg font-bold text-white transition-colors hover:bg-red-deep [text-shadow:none]"
-                  >
-                    Přihlásit se
-                  </Link>
-                  <a href={SITE.phoneHref} className="group text-lg">
-                    <span className="text-white/70">nebo zavolejte </span>
-                    <span className="tnum font-mono font-semibold text-white underline decoration-white/40 decoration-2 underline-offset-[6px] group-hover:decoration-red">
-                      {SITE.phone}
-                    </span>
-                  </a>
-                </div>
+              <p className="nastup mt-5 max-w-[52ch] leading-relaxed text-white/85 [--i:1] md:mt-8 md:text-lg">
+                Malá autoškola, kde vás většinou učí přímo majitel Rostislav Krejčí. Individuální kurz na auto začnete kdykoli,
+                klasický zhruba každé dva až tři měsíce.
+              </p>
+              <div className="nastup mt-6 flex flex-wrap items-center gap-x-7 gap-y-4 [--i:2] md:mt-7">
+                <Link
+                  href="/prihlaska"
+                  className="stisk inline-flex h-13 items-center rounded-[3px] bg-red px-7 text-lg font-bold text-white hover:bg-red-deep [text-shadow:none]"
+                >
+                  Přihlásit se
+                </Link>
+                <a href={SITE.phoneHref} className="group inline-flex min-h-11 items-center gap-2 text-lg">
+                  <span className="text-white/70">nebo zavolejte</span>
+                  <span className="tnum font-mono font-semibold whitespace-nowrap text-white underline decoration-white/40 decoration-2 underline-offset-[6px] group-hover:decoration-red">
+                    {SITE.phone}
+                  </span>
+                </a>
               </div>
             </div>
           </div>
@@ -100,6 +109,40 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* Kdo učí */}
+      <section aria-labelledby="kdo-uci" className="border-t border-line">
+        <div className="mx-auto grid max-w-[1320px] gap-10 px-4 py-20 md:px-8 md:py-28 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-6">
+            <h2 id="kdo-uci" className="text-[clamp(2rem,4.2vw,3.4rem)] font-extrabold leading-[1.02] tracking-[-0.02em]">
+              Kdo vás bude učit
+            </h2>
+            <p className="mt-6 max-w-[50ch] text-lg leading-relaxed text-ink-2">
+              Teorii i jízdy vede většinou {SITE.owner}, podle potřeby pomáhají kolegové. Všichni instruktoři jsou současní nebo
+              bývalí řidiči z povolání.
+            </p>
+            <Link href="/o-autoskole" className="mt-6 inline-flex min-h-11 items-center font-bold text-red underline decoration-2 underline-offset-[6px] hover:text-red-deep">
+              Víc o autoškole
+            </Link>
+          </div>
+          <div className="border-t-2 border-ink pt-6 lg:col-span-6">
+            <blockquote>
+              <p className="font-display max-w-[30ch] text-[clamp(1.4rem,2.5vw,2rem)] font-bold leading-[1.25] tracking-[-0.01em]">
+                „Přijďte nás navštívit, případně mě kontaktujte. Rád vás ve své autoškole přivítám.“
+              </p>
+              <footer className="mt-4 text-ink-2">
+                <span className="font-bold text-ink">{SITE.owner}</span>, majitel a instruktor
+              </footer>
+            </blockquote>
+            <a
+              href={SITE.phoneHref}
+              className="stisk tnum mt-8 inline-flex h-12 items-center rounded-[3px] border-2 border-ink px-5 font-bold hover:bg-ink hover:text-white"
+            >
+              Zavolat {SITE.phone}
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* Cesta k řidičáku */}
       <section className="border-y border-line bg-white">
         <div className="mx-auto max-w-[1320px] px-4 py-24 md:px-8 md:py-32">
@@ -107,18 +150,52 @@ export default async function Home() {
             <h2 className="text-[clamp(2rem,4.2vw,3.4rem)] font-extrabold leading-[1.02] tracking-[-0.02em]">
               Jak se k řidičáku dostanete
             </h2>
-            <p className="mt-4 max-w-[60ch] text-ink-2">
-              Správní poplatek {kc(POPLATKY.spravni)} platíte úřadu v den zkoušky, v ceně kurzu není.
-            </p>
           </div>
           <Cesta zastavky={ZASTAVKY} />
         </div>
       </section>
 
+      {/* Cena kurzu B a co v ní je */}
+      {cenaB != null && (
+        <section aria-labelledby="v-cene">
+          <div className="mx-auto grid max-w-[1320px] gap-12 px-4 py-20 md:px-8 md:py-28 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-5">
+              <h2 id="v-cene" className="text-[clamp(2rem,4.2vw,3.4rem)] font-extrabold leading-[1.02] tracking-[-0.02em]">
+                Co máte v&nbsp;ceně řidičáku na auto
+              </h2>
+              <p className="tnum mt-8 font-mono text-[clamp(2.2rem,4.6vw,3.4rem)] font-semibold leading-none">od {kc(cenaB)}</p>
+              <p className="mt-4 max-w-[42ch] text-ink-2">
+                Kromě kurzu platíte správní poplatek {kc(POPLATKY.spravni)} úřadu a posudek u svého lékaře. Opakovaná zkouška nebo
+                kondiční jízda má pevnou cenu v ceníku.
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
+                <Link
+                  href="/prihlaska"
+                  className="stisk inline-flex h-12 items-center rounded-[3px] bg-red px-6 font-bold text-white hover:bg-red-deep"
+                >
+                  Přihlásit se
+                </Link>
+                <Link href="/cenik" className="inline-flex min-h-11 items-center font-bold text-red underline decoration-2 underline-offset-[6px] hover:text-red-deep">
+                  Celý ceník
+                </Link>
+              </div>
+            </div>
+            <dl className="divide-y divide-line border-y-2 border-ink lg:col-span-7">
+              {V_CENE.map(([nazev, text]) => (
+                <div key={nazev} className="grid gap-1 py-5 sm:grid-cols-[13rem_1fr] sm:gap-6">
+                  <dt className="text-lg font-bold">{nazev}</dt>
+                  <dd className="leading-relaxed text-ink-2">{text}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      )}
+
       {/* Trenažér */}
       <section className="bg-asphalt text-white">
-        <div className="mx-auto grid max-w-[1320px] gap-12 px-4 py-24 md:px-8 md:py-32 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+        <div className="mx-auto grid max-w-[1320px] items-center gap-12 px-4 py-20 md:px-8 md:py-28 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
             <h2 className="text-[clamp(2rem,4.2vw,3.4rem)] font-extrabold leading-[1.02] tracking-[-0.02em]">
               Trenažér
             </h2>
@@ -134,25 +211,14 @@ export default async function Home() {
               Do studovny
             </Link>
           </div>
-          <div className="grid grid-cols-5 gap-4 lg:col-span-8">
-            <div className="relative col-span-5 aspect-[4/3] overflow-hidden rounded-[3px] bg-white/5 sm:col-span-2 sm:aspect-auto">
-              <Image
-                src="/foto/trenazer-jizda.jpg"
-                alt="Žákyně za volantem trenažéru, na třech monitorech jízda městem"
-                fill
-                sizes="(min-width: 1024px) 56vw, (min-width: 640px) 84vw, 134vw"
-                className="object-cover object-[50%_15%]"
-              />
-            </div>
-            <div className="relative col-span-5 aspect-[75/64] overflow-hidden rounded-[3px] bg-white/5 sm:col-span-3">
-              <Image
-                src="/foto/trenazer-vyuka.jpg"
-                alt="Instruktor s úsměvem spouští výuku na trenažéru, žákyně sedí za volantem"
-                fill
-                sizes="(min-width: 1024px) 40vw, (min-width: 640px) 60vw, 100vw"
-                className="object-cover"
-              />
-            </div>
+          <div className="relative aspect-[75/64] overflow-hidden rounded-[3px] bg-white/5 lg:col-span-7">
+            <Image
+              src="/foto/trenazer-vyuka.jpg"
+              alt="Rostislav Krejčí s úsměvem spouští výuku na trenažéru, žákyně sedí za volantem"
+              fill
+              sizes="(min-width: 1320px) 720px, (min-width: 1024px) 56vw, 100vw"
+              className="object-cover"
+            />
           </div>
         </div>
       </section>
@@ -212,7 +278,7 @@ export default async function Home() {
             </p>
             <Link
               href="/skoleni-ridicu"
-              className="mt-8 inline-flex h-12 items-center rounded-[3px] border-2 border-ink px-6 font-bold transition-colors hover:bg-ink hover:text-white"
+              className="mt-8 inline-flex h-12 items-center rounded-[3px] border-2 border-ink px-6 font-bold stisk hover:bg-ink hover:text-white"
             >
               Školení a přihláška
             </Link>
@@ -252,7 +318,7 @@ export default async function Home() {
           </div>
           <div className="divide-y divide-line border-y border-line lg:col-span-7 lg:col-start-6">
             {faq.map((d) => (
-              <details key={d.otazka} className="group py-5">
+              <details key={d.otazka} className="dotaz group py-5">
                 <summary className="flex cursor-pointer list-none items-baseline justify-between gap-6 text-lg font-bold [&::-webkit-details-marker]:hidden">
                   {d.otazka}
                   <span aria-hidden className="font-mono text-xl font-normal text-red transition-transform group-open:rotate-45">
@@ -280,7 +346,7 @@ export default async function Home() {
           <div className="flex flex-col gap-4 sm:flex-row md:flex-col md:items-end">
             <Link
               href="/prihlaska"
-              className="inline-flex h-13 items-center justify-center rounded-[3px] bg-white px-7 text-lg font-bold text-red transition-colors hover:bg-paper"
+              className="inline-flex h-13 items-center justify-center rounded-[3px] bg-white px-7 text-lg font-bold text-red stisk hover:bg-paper"
             >
               Přihlásit se
             </Link>

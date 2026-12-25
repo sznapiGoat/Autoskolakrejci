@@ -11,7 +11,7 @@ export async function Lista() {
           <span className="text-white/60">Další kurz <span className="hidden sm:inline">skupiny </span>B: </span>
           <span className="font-semibold">{b.kratce}</span>
         </span>
-        <Link href="/prihlaska" className="font-semibold underline decoration-red decoration-2 underline-offset-4 hover:text-white/80">
+        <Link href="/prihlaska" className="-my-2 inline-flex min-h-11 items-center px-1 font-semibold underline decoration-red decoration-2 underline-offset-4 hover:text-white/80">
           Přihláška
         </Link>
       </p>

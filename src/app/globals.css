@@ -77,6 +77,47 @@ h3 {
   outline-offset: 3px;
 }
 
+/* Stisk tlačítka: barva plynule, při zmáčknutí se lehce zamáčkne */
+.stisk {
+  transition:
+    background-color 150ms,
+    color 150ms,
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.stisk:active {
+  transform: scale(0.97);
+}
+
+/* Nástup úvodu: nadpis, text, tlačítka. Jen posun, text je čitelný od prvního snímku. */
+@keyframes nastup {
+  from {
+    transform: translateY(18px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nastup {
+    animation: nastup 600ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 80ms) backwards;
+  }
+
+  /* Časté dotazy se plynule rozbalí. Kde to prohlížeč neumí, otevřou se hned. */
+  .dotaz {
+    interpolate-size: allow-keywords;
+  }
+  .dotaz::details-content {
+    block-size: 0;
+    overflow: clip;
+    opacity: 0;
+    transition:
+      block-size 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 200ms,
+      content-visibility 260ms allow-discrete;
+  }
+  .dotaz[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}
+
 /* Rozbalení panelu Kurzy a ceny v hlavičce */
 @keyframes panel {
   from {

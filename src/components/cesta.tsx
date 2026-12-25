@@ -60,11 +60,16 @@ export function Cesta({ zastavky }: { zastavky: Zastavka[] }) {
         </ol>
       </div>
 
-      {/* mobil: svislá čára */}
-      <ol className="relative border-l-[3px] border-asphalt pl-6 md:hidden">
+      {/* mobil: svislá čára, červená po ní sjíždí podle toho, kam jste dočetli */}
+      <ol className="relative border-l-[3px] border-line-strong pl-6 md:hidden">
+        <motion.span
+          aria-hidden
+          className="absolute inset-y-0 -left-[3px] w-[3px] origin-top bg-red"
+          style={{ scaleY: klid ? 1 : hladce }}
+        />
         {zastavky.map((z) => (
           <li key={z.nazev} className="relative pb-8 last:pb-0">
-            <span className="absolute top-1.5 -left-[33px] size-[15px] rounded-full border-[3px] border-asphalt bg-white" aria-hidden />
+            <span className="absolute top-1.5 -left-[33px] size-[15px] rounded-full border-[3px] border-red bg-white" aria-hidden />
             <h3 className="text-xl font-extrabold tracking-tight">{z.nazev}</h3>
             <p className="mt-1.5 leading-relaxed text-ink-2">{z.text}</p>
           </li>

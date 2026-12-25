@@ -22,8 +22,7 @@ const FOTKY: Fotka[] = [
   { src: "/foto/fabia-u-plachty.jpg", alt: "Červená Fabie zaparkovaná vedle velkého červeného přívěsu" },
   { src: "/foto/iveco-celo.jpg", alt: "Iveco autoškoly zepředu z úhlu" },
   { src: "/foto/fabia-stribrna-privez.jpg", alt: "Stříbrná Fabie se střešní cedulí, vedle přívěs" },
-  { src: "/foto/trenazer-jizda.jpg", alt: "Žákyně za volantem trenažéru, na třech monitorech jízda městem" },
-  { src: "/foto/trenazer-instruktor.jpg", alt: "Instruktor spouští výuku na trenažéru, na monitorech menu Řidičský trenažér" },
+  { src: "/foto/trenazer-vyuka.jpg", alt: "Rostislav Krejčí spouští výuku na trenažéru, žákyně sedí za volantem" },
   { src: "/foto/ucebna.jpg", alt: "Učebna s dlouhým stolem, modrými židlemi, mapami a tabulemi dopravních značek" },
 ];
 

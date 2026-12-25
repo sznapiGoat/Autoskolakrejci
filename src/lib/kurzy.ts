@@ -7,7 +7,7 @@ export type TerminB = { kratce: string; veta: string; znamy: boolean };
 export function terminB(dnes: string): TerminB {
   if (dnes <= DALSI_KURZ_B.platiDo) return { kratce: DALSI_KURZ_B.kratce, veta: DALSI_KURZ_B.veta, znamy: true };
   return {
-    kratce: "termín upřesníme",
+    kratce: "přihlaste se už teď",
     veta: `Termín dalšího klasického kurzu skupiny B upřesníme. Přihlásit se můžete už teď, nebo zavolejte na ${SITE.phone.replaceAll(" ", "\u00a0")}.`,
     znamy: false,
   };

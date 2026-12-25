@@ -226,7 +226,7 @@ async function Detail({ params }: { params: PageProps<"/skupiny/[id]">["params"]
           </h2>
           <div className="divide-y divide-line border-y border-line lg:col-span-7 lg:col-start-6">
             {faq.map((d) => (
-              <details key={d.otazka} className="group py-5">
+              <details key={d.otazka} className="dotaz group py-5">
                 <summary className="flex cursor-pointer list-none items-baseline justify-between gap-6 text-lg font-bold [&::-webkit-details-marker]:hidden">
                   {d.otazka}
                   <span aria-hidden className="font-mono text-xl font-normal text-red transition-transform group-open:rotate-45">

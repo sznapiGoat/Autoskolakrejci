@@ -90,7 +90,7 @@ export function Meritko({ ceny }: Props) {
       ref={sekce}
       aria-labelledby="meritko-nadpis"
       className="relative bg-white"
-      style={{ height: `${n * 70 + 100}svh` }}
+      style={{ height: `${n * 45 + 100}svh` }}
     >
       <div className="sticky top-16 flex h-[calc(100svh-4rem)] flex-col md:top-[72px] md:h-[calc(100svh-72px)]">
         <div className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col px-4 pt-8 md:px-8 md:pt-12">

@@ -190,22 +190,30 @@ export function Hlavicka({ ceny, pristiB }: Props) {
             </a>
             <Link
               href="/prihlaska"
-              className="inline-flex h-11 items-center rounded-[3px] bg-red px-5 text-[0.95rem] font-bold text-white transition-colors hover:bg-red-deep"
+              className="inline-flex h-11 items-center rounded-[3px] bg-red px-5 text-[0.95rem] font-bold text-white stisk hover:bg-red-deep"
             >
               Přihláška
             </Link>
           </div>
 
           <div className="flex items-center gap-1 lg:hidden">
-          <a href={SITE.phoneHref} className="tnum inline-flex h-11 items-center px-2 font-mono text-[0.95rem] font-semibold whitespace-nowrap max-[339px]:hidden">
-            {SITE.phone}
+          <a href={SITE.phoneHref} aria-label={`Zavolat ${SITE.phone}`} className="stisk inline-flex size-11 items-center justify-center rounded-[3px] hover:text-red">
+            <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden>
+              <path d="M5 3h4l2 5-2.5 1.8a12 12 0 0 0 5.7 5.7L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z" />
+            </svg>
           </a>
+          <Link
+            href="/prihlaska"
+            className="stisk inline-flex h-11 items-center rounded-[3px] bg-red px-3.5 text-[0.95rem] font-bold text-white hover:bg-red-deep max-[359px]:hidden"
+          >
+            Přihláška
+          </Link>
           <button
             type="button"
             onClick={() => setMobil((o) => !o)}
             aria-expanded={mobil}
             aria-controls="mobilni-menu"
-            className="-mr-2 inline-flex h-11 items-center px-2 text-[0.95rem] font-bold lg:hidden"
+            className="-mr-2 ml-1 inline-flex h-11 items-center px-2 text-[0.95rem] font-bold lg:hidden"
           >
             {mobil ? "Zavřít" : "Menu"}
           </button>

@@ -60,6 +60,9 @@ export default async function Cenik() {
 
         <div className="min-w-0">
           <Tabulka id="kurzy" nadpis="Kurzy" popis="Výuka a výcvik pro jednotlivé skupiny" kurzy={cenik.mainCourses} />
+          <p className="mt-4 text-sm text-muted">
+            PÚ je praktická údržba, ZK závěrečná zkouška, OÚV ovládání a údržba vozidla.
+          </p>
           <Tabulka
             id="sdruzene"
             nadpis="Sdružené kurzy"

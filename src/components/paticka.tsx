@@ -66,7 +66,9 @@ export function Paticka() {
             </li>
             <li>nejsme plátci DPH</li>
           </ul>
-          <p>rokr.cz</p>
+          <Link href="/osobni-udaje" className="underline underline-offset-4 hover:text-white">
+            Osobní údaje
+          </Link>
         </div>
       </div>
     </footer>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { AUTOSKOLA, drobecky, JsonLd } from "@/components/json-ld";
 import { Mapa } from "@/components/mapa";
 import { getTerminB } from "@/lib/kurzy";
@@ -58,6 +59,21 @@ export default async function Kontakt() {
             {SITE.email}
           </a>
           <p className="mt-2 text-muted">případně {SITE.emailAlt}</p>
+
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href="/prihlaska"
+              className="stisk inline-flex h-13 items-center rounded-[3px] bg-red px-7 text-lg font-bold text-white hover:bg-red-deep"
+            >
+              Přihlásit se
+            </Link>
+            <a
+              href={SITE.smsHref}
+              className="stisk inline-flex h-13 items-center rounded-[3px] border-2 border-ink px-6 text-lg font-bold hover:bg-ink hover:text-white lg:hidden"
+            >
+              Napsat SMS
+            </a>
+          </div>
 
           <dl className="mt-12 divide-y divide-line border-y border-line">
             <Radek nazev="Úřední hodiny">
