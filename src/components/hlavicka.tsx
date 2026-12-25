@@ -196,6 +196,10 @@ export function Hlavicka({ ceny, pristiB }: Props) {
             </Link>
           </div>
 
+          <div className="flex items-center gap-1 lg:hidden">
+          <a href={SITE.phoneHref} className="tnum inline-flex h-11 items-center px-2 font-mono text-[0.95rem] font-semibold whitespace-nowrap max-[339px]:hidden">
+            {SITE.phone}
+          </a>
           <button
             type="button"
             onClick={() => setMobil((o) => !o)}
@@ -205,6 +209,7 @@ export function Hlavicka({ ceny, pristiB }: Props) {
           >
             {mobil ? "Zavřít" : "Menu"}
           </button>
+          </div>
         </div>
       </header>
 

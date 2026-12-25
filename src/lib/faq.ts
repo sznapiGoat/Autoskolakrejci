@@ -1,4 +1,5 @@
 import { kc, POPLATKY, type Cenik } from "./cenik";
+import type { TerminB } from "./kurzy";
 import { KURZY, SITE } from "./site";
 import type { Skupina } from "./skupiny";
 
@@ -8,7 +9,7 @@ export type Dotaz = { otazka: string; odpoved: string };
  * Časté dotazy ke skupině. Odpovědi se skládají jen z dat, která máme ověřená
  * (ceník, věk, rozsah výcviku, termíny z rokr.cz), nic se nedomýšlí.
  */
-export function dotazy(s: Skupina, cenik: Cenik): Dotaz[] {
+export function dotazy(s: Skupina, cenik: Cenik, terminB: TerminB): Dotaz[] {
   const kurzy = [...cenik.mainCourses, ...cenik.combinedCourses].filter((k) => s.radky.includes(k.group));
   const kondice = cenik.additionalDriving.find((k) => k.group === s.kondice);
   const out: Dotaz[] = [];
@@ -22,7 +23,7 @@ export function dotazy(s: Skupina, cenik: Cenik): Dotaz[] {
 
   out.push({
     otazka: `Od kolika let můžu dělat skupinu ${s.kod}?`,
-    odpoved: `Od ${s.vek} let.${s.podminka ? ` Musíte už mít ${s.podminka.replace("skupina", "skupinu")}.` : ""}`,
+    odpoved: `Od ${s.vek} let.${s.vekPoznamka ? ` ${s.vekPoznamka}` : ""}${s.podminka ? ` Musíte už mít ${s.podminka.replace("skupina", "skupinu")}.` : ""}`,
   });
 
   out.push({
@@ -34,7 +35,7 @@ export function dotazy(s: Skupina, cenik: Cenik): Dotaz[] {
     otazka: "Kdy kurz začíná?",
     odpoved:
       s.id === "b"
-        ? `${KURZY.pristiB} ${KURZY.rytmusB}`
+        ? `${terminB.veta} ${KURZY.rytmusB}`
         : s.id === "t"
           ? "Termín domluvíme po přihlášení. Kurz B a T se dá vzít i dohromady jako sdružený kurz."
           : `${KURZY.prubezne} Stačí se přihlásit a termín jízd domluvíme.`,

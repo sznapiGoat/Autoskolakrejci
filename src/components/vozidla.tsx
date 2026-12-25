@@ -89,6 +89,16 @@ export function Vozidlo({ id, jizda, rychlost }: { id: VozidloId; jizda?: Jizda;
   );
 }
 
+/** Výška kresby v decimetrech i s malou rezervou. */
+const VYSKA: Record<VozidloId, number> = {
+  fabia: 19,
+  traktor: 33,
+  "octavia-privez": 22,
+  iveco: 37,
+  autobus: 35,
+  "iveco-privez": 37,
+};
+
 /**
  * Vozidlo na vozovce v pevném měřítku. `sirka` je šířka plátna v decimetrech,
  * takže dvě vozidla se stejnou šířkou plátna jsou spolu porovnatelná.
@@ -107,9 +117,11 @@ export function VozidloNaSilnici({
 }) {
   const t = TVARY[id];
   const w = sirka ?? t.delka + 4;
+  // Samostatná kresba se nahoře ořízne podle výšky vozidla, v porovnání (se `sirka`) mají všechny stejné plátno.
+  const h = sirka ? 38 : VYSKA[id];
   return (
     <svg
-      viewBox={`${t.delka + 2 - w} -38 ${w} 40`}
+      viewBox={`${t.delka + 2 - w} ${-h} ${w} ${h + 2}`}
       className={className}
       role={popis ? "img" : undefined}
       aria-label={popis || undefined}

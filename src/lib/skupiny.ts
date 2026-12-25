@@ -14,6 +14,8 @@ export type Skupina = {
   /** orientační délka cvičného vozidla v metrech */
   delka: number;
   vek: number;
+  /** výjimka z věku, celá věta do častých dotazů */
+  vekPoznamka?: string;
   podminka: string | null;
   jizdy: string;
   zkouska: string;
@@ -40,6 +42,7 @@ export const SKUPINY: Skupina[] = [
     cvicneVozidlo: "Škoda Fabia",
     delka: 4.0,
     vek: 18,
+    vekPoznamka: "Řídit se dá i od 17 let, do osmnáctin ale jen po Česku a s mentorem, který sedí vedle vás a je zapsaný na úřadě.",
     podminka: null,
     jizdy: "28 hodin jízd",
     zkouska: "test a jízda",

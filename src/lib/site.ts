@@ -46,15 +46,16 @@ export const SITE = {
 } as const;
 
 /**
- * Termíny z úvodní stránky rokr.cz, stav k 4. 9. 2026.
- * Až bude přesné datum dalšího kurzu B, stačí přepsat tyhle dva řádky.
+ * Další klasický kurz B, stav z rokr.cz k 4. 9. 2026. Při novém termínu přepsat všechny tři řádky.
+ * Po dni `platiDo` web termín sám schová a napíše „termín upřesníme“ (lib/kurzy.ts).
  */
-const PRISTI_B = "polovina prosince 2026";
-const PRISTI_B_VETA = "Další klasický kurz skupiny B začne v polovině prosince 2026. Přesné datum upřesníme.";
+export const DALSI_KURZ_B = {
+  kratce: "polovina prosince 2026",
+  veta: "Další klasický kurz skupiny B začne v polovině prosince 2026. Přesné datum upřesníme.",
+  platiDo: "2026-12-20",
+} as const;
 
 export const KURZY = {
-  pristiBKratce: PRISTI_B,
-  pristiB: PRISTI_B_VETA,
   rytmusB: "Klasické kurzy B začínají zhruba po dvou až třech měsících, individuální kdykoli po domluvě.",
   prubezne: "B96, BE, C, CE a D začínáme průběžně.",
 } as const;

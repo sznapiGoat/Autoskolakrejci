@@ -6,7 +6,8 @@ import { AUTOSKOLA, JsonLd } from "@/components/json-ld";
 import { Meritko } from "@/components/meritko";
 import { cenaSkupiny, getCenik, kc, POPLATKY } from "@/lib/cenik";
 import { dotazy, obecneDotazy } from "@/lib/faq";
-import { KURZY, SITE } from "@/lib/site";
+import { getTerminB } from "@/lib/kurzy";
+import { SITE } from "@/lib/site";
 import { skupina, SKUPINY } from "@/lib/skupiny";
 
 const ZASTAVKY: Zastavka[] = [
@@ -33,11 +34,11 @@ const ZASTAVKY: Zastavka[] = [
 ];
 
 export default async function Home() {
-  const cenik = await getCenik();
+  const [cenik, terminB] = await Promise.all([getCenik(), getTerminB()]);
   const ceny = Object.fromEntries(SKUPINY.map((s) => [s.id, cenaSkupiny(cenik, s.id)]));
   const cenaB = ceny.b;
   // dotazy ke skupině B, obecné vložené před cenu kondičních jízd, ta je nejméně častá
-  const dotazyB = dotazy(skupina("b")!, cenik);
+  const dotazyB = dotazy(skupina("b")!, cenik, terminB);
   const faq = [...dotazyB.slice(0, 4), ...obecneDotazy(), ...dotazyB.slice(4)];
 
   return (
@@ -94,7 +95,7 @@ export default async function Home() {
             <Fakt nazev="Učebna" hodnota={SITE.office.street} />
             <Fakt nazev="Úřední hodiny" hodnota={`${SITE.hours.day} ${SITE.hours.time}`} />
             <Fakt nazev="Kurz skupiny B" hodnota={cenaB ? `od ${cenaB.toLocaleString("cs-CZ")} Kč` : "viz ceník"} />
-            <Fakt nazev="Další kurz B" hodnota={KURZY.pristiBKratce} />
+            <Fakt nazev="Další kurz B" hodnota={terminB.kratce} />
           </dl>
         </div>
       </section>
@@ -134,21 +135,21 @@ export default async function Home() {
             </Link>
           </div>
           <div className="grid grid-cols-5 gap-4 lg:col-span-8">
-            <div className="relative col-span-5 aspect-[16/9] overflow-hidden rounded-[3px] bg-white/5 sm:col-span-3 sm:aspect-auto">
+            <div className="relative col-span-5 aspect-[4/3] overflow-hidden rounded-[3px] bg-white/5 sm:col-span-2 sm:aspect-auto">
               <Image
                 src="/foto/trenazer-jizda.jpg"
-                alt="Žákyně za volantem trenažéru, na třech monitorech jízda městem, na displeji zařazená trojka"
+                alt="Žákyně za volantem trenažéru, na třech monitorech jízda městem"
                 fill
-                sizes="(min-width: 1024px) 40vw, (min-width: 640px) 60vw, 100vw"
+                sizes="(min-width: 1024px) 56vw, (min-width: 640px) 84vw, 134vw"
                 className="object-cover object-[50%_15%]"
               />
             </div>
-            <div className="relative col-span-5 aspect-[4/3] overflow-hidden rounded-[3px] bg-white/5 sm:col-span-2 sm:aspect-[3/4]">
+            <div className="relative col-span-5 aspect-[75/64] overflow-hidden rounded-[3px] bg-white/5 sm:col-span-3">
               <Image
-                src="/foto/trenazer-s-instruktorem-vyska.jpg"
-                alt="Instruktor u trenažéru ovládá výuku z klávesnice, vedle palubní deska Škody"
+                src="/foto/trenazer-vyuka.jpg"
+                alt="Instruktor s úsměvem spouští výuku na trenažéru, žákyně sedí za volantem"
                 fill
-                sizes="(min-width: 1024px) 26vw, (min-width: 640px) 40vw, 100vw"
+                sizes="(min-width: 1024px) 40vw, (min-width: 640px) 60vw, 100vw"
                 className="object-cover"
               />
             </div>

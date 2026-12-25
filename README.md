@@ -26,7 +26,7 @@ Proměnné prostředí nejsou potřeba.
 | Co | Kde | Jak se mění |
 | --- | --- | --- |
 | Ceník | `src/lib/cenik.ts` (`ZALOHA`, přepsáno z rokr.cz k 24. 8. 2026) | Ručně v kódu. Sanity (`wnd9n4sb`) se použije, jen když je v ní dokument `cenik` novější než `CENIK_V_REPU`. |
-| Termín dalšího kurzu B | `src/lib/site.ts`, konstanty `PRISTI_B` a `PRISTI_B_VETA` | Ručně, na webu se z nich skládá úvod, přihláška, kontakt i časté dotazy. |
+| Termín dalšího kurzu B | `src/lib/site.ts`, konstanta `DALSI_KURZ_B` | Ručně, na webu se z ní skládá úvod, přihláška, kontakt i časté dotazy. Po dni `platiDo` se termín sám schová a web píše „termín upřesníme“. |
 | Termíny školení | Moje autoškola, `src/lib/terminy.ts` | Samo. Načítají se na serveru z formuláře a obnovují se po hodině. |
 | Přihláška, studovna, přihláška na školení | iframy Moje autoškola (`rokr.moje-autoskola.cz`) | V systému Moje autoškola. |
 | Kontakty, úřední hodiny, místa školení | `src/lib/site.ts` | Ručně. |

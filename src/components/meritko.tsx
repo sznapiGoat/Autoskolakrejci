@@ -96,7 +96,7 @@ export function Meritko({ ceny }: Props) {
         <div className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col px-4 pt-8 md:px-8 md:pt-12">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <h2 id="meritko-nadpis" className="max-w-[16ch] text-[clamp(2rem,4.6vw,3.6rem)] font-extrabold leading-[1.02] tracking-[-0.02em]">
-              Šest skupin. Ve skutečném měřítku.
+              Šest skupin. Ve&nbsp;skutečném měřítku.
             </h2>
             <div role="tablist" aria-label="Skupiny řidičského oprávnění" className="flex flex-wrap gap-1.5">
               {SKUPINY.map((g, i) => (

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { AUTOSKOLA, drobecky, JsonLd } from "@/components/json-ld";
 import { Mapa } from "@/components/mapa";
-import { KURZY, SITE } from "@/lib/site";
+import { getTerminB } from "@/lib/kurzy";
+import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: { absolute: "Kontakt | Autoškola Krejčí, Bráfova 16/2, Třebíč" },
@@ -10,7 +11,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/kontakt" },
 };
 
-export default function Kontakt() {
+export default async function Kontakt() {
+  const terminB = await getTerminB();
   return (
     <>
       <JsonLd
@@ -76,7 +78,7 @@ export default function Kontakt() {
             </Radek>
           </dl>
 
-          <p className="mt-10 border-l-[3px] border-red pl-5 leading-relaxed text-ink-2">{KURZY.pristiB}</p>
+          <p className="mt-10 border-l-[3px] border-red pl-5 leading-relaxed text-ink-2">{terminB.veta}</p>
         </div>
       </div>
     </>

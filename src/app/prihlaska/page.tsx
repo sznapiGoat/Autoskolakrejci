@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { MojeFrame } from "@/components/moje-frame";
 import { drobecky, JsonLd } from "@/components/json-ld";
+import { getTerminB } from "@/lib/kurzy";
 import { KURZY, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -10,7 +11,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/prihlaska" },
 };
 
-export default function Prihlaska() {
+export default async function Prihlaska() {
+  const terminB = await getTerminB();
   return (
     <>
       <JsonLd
@@ -46,10 +48,10 @@ export default function Prihlaska() {
         <div className="flex flex-col justify-between rounded-[4px] bg-plate p-6 text-white md:p-8">
           <p className="font-mono text-xs text-white/70">Další klasický kurz skupiny B</p>
           <p className="font-display mt-6 text-[clamp(2rem,4vw,3.2rem)] font-extrabold leading-[1.02] tracking-tight">
-            {KURZY.pristiBKratce}
+            {terminB.kratce}
           </p>
           <p className="mt-6 leading-relaxed text-white/80">
-            Přesné datum upřesníme. Nezávazně se přihlásit můžete už teď, ozveme se vám. {KURZY.prubezne}
+            {terminB.znamy && "Přesné datum upřesníme. "}Nezávazně se přihlásit můžete už teď, ozveme se vám. {KURZY.prubezne}
           </p>
         </div>
       </header>

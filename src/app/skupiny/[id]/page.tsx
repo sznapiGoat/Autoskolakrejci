@@ -7,6 +7,7 @@ import { AUTOSKOLA, drobecky, JsonLd } from "@/components/json-ld";
 import { VozidloNaSilnici } from "@/components/vozidla";
 import { dotazy } from "@/lib/faq";
 import { getCenik, kc, POPLATKY } from "@/lib/cenik";
+import { getTerminB } from "@/lib/kurzy";
 import { SITE } from "@/lib/site";
 import { SKUPINY, skupina } from "@/lib/skupiny";
 
@@ -37,13 +38,13 @@ async function Detail({ params }: { params: PageProps<"/skupiny/[id]">["params"]
   const s = skupina(id);
   if (!s) notFound();
 
-  const cenik = await getCenik();
+  const [cenik, terminB] = await Promise.all([getCenik(), getTerminB()]);
   const kurzy = [...cenik.mainCourses, ...cenik.combinedCourses].filter((k) => s.radky.includes(k.group));
   const kondice = cenik.additionalDriving.find((k) => k.group === s.kondice);
   const i = SKUPINY.findIndex((g) => g.id === s.id);
   const dalsi = SKUPINY[(i + 1) % SKUPINY.length];
   const delkaText = s.delka.toLocaleString("cs-CZ");
-  const faq = dotazy(s, cenik);
+  const faq = dotazy(s, cenik, terminB);
   const nejnizsi = kurzy.length ? Math.min(...kurzy.map((k) => Number(k.price))) : null;
 
   const ld = [

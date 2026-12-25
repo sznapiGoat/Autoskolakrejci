@@ -2,6 +2,8 @@ import { cacheLife, cacheTag } from "next/cache";
 
 export type Termin = {
   id: string;
+  /** číslo termínu pro přihlášku, u plných termínů chybí */
+  prihlaska: string | null;
   typ: string;
   /** „So 5.12.2026 (08:00)“ rozložené na části */
   den: string;
@@ -45,14 +47,16 @@ export async function getTerminy(): Promise<Termin[]> {
     return radky.flatMap((r) => {
       const bunky = [...r.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => m[1]);
       if (bunky.length < 4) return [];
-      const id = r.match(/termin_id=(\d+)/)?.[1];
+      // plný termín nemá odkaz na přihlášku, a tedy ani termin_id
+      const prihlaska = r.match(/termin_id=(\d+)/)?.[1];
       const kdy = text(bunky[1]).match(/^(\S+)\s+(\d{1,2})\.(\d{1,2})\.(\d{4})\s*\((\d{1,2}:\d{2})\)/);
-      if (!id || !kdy) return [];
+      if (!kdy) return [];
       const [, den, d, m, y, cas] = kdy;
       const volno = parseInt(text(bunky[3]), 10);
       return [
         {
-          id,
+          id: prihlaska ?? `${y}-${m}-${d}-${cas}-${text(bunky[2])}`,
+          prihlaska: prihlaska ?? null,
           typ: text(bunky[0]),
           den,
           datum: `${+d}. ${+m}. ${y}`,

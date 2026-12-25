@@ -1,12 +1,7 @@
-import { createClient } from "next-sanity";
 import { cacheLife, cacheTag } from "next/cache";
 
-const sanity = createClient({
-  projectId: "wnd9n4sb",
-  dataset: "production",
-  apiVersion: "2024-01-01",
-  useCdn: true,
-});
+/** Veřejné čtení ze Sanity přes HTTP, kvůli jednomu dotazu není potřeba celá knihovna. */
+const SANITY = "https://wnd9n4sb.apicdn.sanity.io/v2024-01-01/data/query/production";
 
 export type Kurz = { group: string; price: number; note: string };
 export type Kondice = { group: string; hourPrice: number; examPrice: number };
@@ -92,9 +87,10 @@ export async function getCenik(): Promise<Cenik> {
   cacheTag("cenik");
 
   try {
-    const res = await sanity.fetch<Partial<Cenik> & { _updatedAt?: string } | null>(
-      `*[_type == "cenik"][0]{ mainCourses, combinedCourses, additionalDriving, _updatedAt }`,
-    );
+    const dotaz = `*[_type == "cenik"][0]{ mainCourses, combinedCourses, additionalDriving, _updatedAt }`;
+    const odpoved = await fetch(`${SANITY}?query=${encodeURIComponent(dotaz)}`);
+    if (!odpoved.ok) return ZALOHA;
+    const { result: res } = (await odpoved.json()) as { result: (Partial<Cenik> & { _updatedAt?: string }) | null };
     // Sanity bereme jen tehdy, když ji někdo upravil později než ceník v repu.
     if (!res || !res._updatedAt || res._updatedAt.slice(0, 10) <= CENIK_V_REPU) return ZALOHA;
     return {
