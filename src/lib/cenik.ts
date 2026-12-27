@@ -1,7 +1,9 @@
 import { cacheLife, cacheTag } from "next/cache";
+import { cti } from "./sanity";
 
-/** Veřejné čtení ze Sanity přes HTTP, kvůli jednomu dotazu není potřeba celá knihovna. */
-const SANITY = "https://wnd9n4sb.apicdn.sanity.io/v2024-01-01/data/query/production";
+/** Dokument ceníku v Sanity, ukládá se ze stránky /sprava/cenik. */
+export const DOKUMENT_CENIK = "9d826472-be43-431c-861e-6c882235dfe5";
+export const TAG_CENIK = "cenik";
 
 export type Kurz = { group: string; price: number; note: string };
 export type Kondice = { group: string; hourPrice: number; examPrice: number };
@@ -12,7 +14,7 @@ export type Cenik = {
   updatedAt: string | null;
 };
 
-// Ceník přepsaný z rokr.cz (aktualizováno 24. 8. 2026). Sanity se použije, jen když je novější.
+// Ceník přepsaný z rokr.cz (aktualizováno 24. 8. 2026). Záloha, když úložiště neodpoví.
 export const CENIK_V_REPU = "2026-08-24";
 const ZALOHA: Cenik = {
   mainCourses: [
@@ -51,55 +53,25 @@ export const POPLATKY = {
   prostoj: 300,
 } as const;
 
-/*
-  Část textů v Sanity je uložená rozbitě: UTF-8 přečtené jako windows-1250
-  („klasickĂ˝“ místo „klasický“). Převedeme znaky zpět na bajty a přečteme znovu.
-*/
-let cp1250: Map<string, number> | null = null;
-function opravKodovani(s: string): string {
-  const t = s.trim();
-  if (!/[ĂÄĹÅ]/.test(t)) return t;
-  if (!cp1250) {
-    const dec = new TextDecoder("windows-1250");
-    cp1250 = new Map();
-    for (let b = 0x80; b <= 0xff; b++) cp1250.set(dec.decode(new Uint8Array([b])), b);
-  }
-  const bajty: number[] = [];
-  for (const ch of t) {
-    const code = ch.charCodeAt(0);
-    const b = code < 0x80 ? code : cp1250.get(ch);
-    if (b === undefined) return t;
-    bajty.push(b);
-  }
-  try {
-    return new TextDecoder("utf-8", { fatal: true }).decode(new Uint8Array(bajty));
-  } catch {
-    return t;
-  }
+export async function nactiCenik(volby?: { cache: "no-store" }): Promise<Cenik> {
+  const c = await cti<Cenik | null>(
+    `*[_type == "cenik" && defined(aktualizovano)][0]{ mainCourses, combinedCourses, additionalDriving, "updatedAt": aktualizovano }`,
+    volby,
+  );
+  // starší ceník, než je v kódu, se nepoužije
+  if (!c?.updatedAt || c.updatedAt < CENIK_V_REPU || !c.mainCourses?.length || !c.combinedCourses || !c.additionalDriving) return ZALOHA;
+  return c;
 }
-
-const vycisti = <T extends { group: string; note?: string }>(rows: T[]) =>
-  rows.map((r) => ({ ...r, group: opravKodovani(r.group), ...(r.note != null && { note: opravKodovani(r.note) }) }));
 
 export async function getCenik(): Promise<Cenik> {
   "use cache";
-  cacheLife("hours");
-  cacheTag("cenik");
-
+  cacheTag(TAG_CENIK);
   try {
-    const dotaz = `*[_type == "cenik"][0]{ mainCourses, combinedCourses, additionalDriving, _updatedAt }`;
-    const odpoved = await fetch(`${SANITY}?query=${encodeURIComponent(dotaz)}`);
-    if (!odpoved.ok) return ZALOHA;
-    const { result: res } = (await odpoved.json()) as { result: (Partial<Cenik> & { _updatedAt?: string }) | null };
-    // Sanity bereme jen tehdy, když ji někdo upravil později než ceník v repu.
-    if (!res || !res._updatedAt || res._updatedAt.slice(0, 10) <= CENIK_V_REPU) return ZALOHA;
-    return {
-      mainCourses: res.mainCourses?.length ? vycisti(res.mainCourses) : ZALOHA.mainCourses,
-      combinedCourses: res.combinedCourses?.length ? vycisti(res.combinedCourses) : ZALOHA.combinedCourses,
-      additionalDriving: res.additionalDriving?.length ? vycisti(res.additionalDriving) : ZALOHA.additionalDriving,
-      updatedAt: res._updatedAt.slice(0, 10),
-    };
+    const cenik = await nactiCenik();
+    cacheLife("hours");
+    return cenik;
   } catch {
+    cacheLife("minutes"); // úložiště neodpovědělo, zkusit brzy znovu
     return ZALOHA;
   }
 }

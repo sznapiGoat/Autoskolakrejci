@@ -3,12 +3,16 @@ import Link from "next/link";
 import { drobecky, JsonLd } from "@/components/json-ld";
 import { cenaSkupiny, getCenik, kc, POPLATKY, type Kurz } from "@/lib/cenik";
 
-export const metadata: Metadata = {
-  title: { absolute: "Ceník autoškoly Třebíč 2026 | řidičák B od 21 000 Kč | Autoškola Krejčí" },
-  description:
-    "Ceník autoškoly Krejčí v Třebíči: řidičák B od 21 000 Kč, rozšíření na BE, C, CE, D a T, sdružené kurzy, kondiční jízdy a poplatky. Nejsme plátci DPH.",
-  alternates: { canonical: "/cenik" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const cenik = await getCenik();
+  const cena = cenaSkupiny(cenik, "b");
+  const b = cena ? `řidičák B od ${kc(cena)}` : "řidičák B";
+  return {
+    title: { absolute: `Ceník autoškoly Třebíč ${cenik.updatedAt?.slice(0, 4) ?? ""} | ${b} | Autoškola Krejčí` },
+    description: `Ceník autoškoly Krejčí v Třebíči: ${b}, rozšíření na BE, C, CE, D a T, sdružené kurzy, kondiční jízdy a poplatky. Nejsme plátci DPH.`,
+    alternates: { canonical: "/cenik" },
+  };
+}
 
 const datum = (iso: string) => {
   const [y, m, d] = iso.split("-").map(Number);

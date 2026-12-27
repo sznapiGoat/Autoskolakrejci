@@ -1,43 +1,62 @@
-import type { Metadata } from "next";
-import { Suspense } from "react";
-import { PrihlaseniSpravy, TvorbaKodu } from "@/components/sprava-formulare";
-import { dnesVPraze, NEJVIC_DNI, zaDni } from "@/lib/kody-kurzu";
+import { Nedostupne, NovyKurz, PrihlaseniSpravy, RadekKurzu } from "@/components/sprava-formulare";
+import { datum } from "@/lib/format";
+import { dnesVPraze, kodKurzu, type Kurz, kurzyProSpravu, NEJVIC_DNI, zaDni } from "@/lib/kody-kurzu";
+import { SITE } from "@/lib/site";
 import { jeSpravce } from "@/lib/sprava";
-import { odhlasit } from "./akce";
 
-export const metadata: Metadata = { title: "Správa webu", robots: { index: false, follow: false } };
-
-export default function Sprava() {
-  return (
-    <div className="mx-auto min-h-[70svh] max-w-[760px] px-4 pt-10 pb-24 md:px-8 md:pt-16">
-      <h1 className="text-[clamp(2.2rem,4.6vw,3.4rem)] font-extrabold leading-none tracking-[-0.03em]">Správa webu</h1>
-      <Suspense fallback={<p className="mt-8 text-muted">Načítám.</p>}>
-        <Obsah />
-      </Suspense>
-    </div>
-  );
-}
-
-async function Obsah() {
+export default async function KodyKVideim() {
   if (!(await jeSpravce())) return <PrihlaseniSpravy />;
+  let kurzy: Kurz[];
+  try {
+    kurzy = await kurzyProSpravu();
+  } catch {
+    return <Nedostupne />;
+  }
+
+  const dnes = dnesVPraze();
+  const nejpozdeji = zaDni(NEJVIC_DNI);
+  const pulRokuZpet = zaDni(-180);
+  const plati = (k: Kurz) => !k.zruseno && k.platiDo >= dnes;
+  const seznam = kurzy.filter((k) => k.platiDo >= pulRokuZpet).sort((a, b) => Number(plati(b)) - Number(plati(a)));
+
   return (
     <>
-      <section aria-labelledby="kody" className="mt-10 border-t-2 border-ink pt-8">
-        <h2 id="kody" className="text-3xl font-extrabold tracking-tight">
-          Kód k videím
+      <section aria-labelledby="novy" className="mt-10">
+        <h2 id="novy" className="text-3xl font-extrabold tracking-tight">
+          Nový kód k videím
         </h2>
-        <p className="mt-3 max-w-[56ch] text-ink-2">Jeden kód pro celý kurz. Po vybraném dni přestane platit sám.</p>
-        <TvorbaKodu dnes={dnesVPraze()} nejpozdeji={zaDni(NEJVIC_DNI)} vychozi={zaDni(90)} />
-        <p className="mt-6 max-w-[56ch] text-sm text-muted">
-          Ztratili jste kód? Vyberte znovu stejné datum a dostanete ten samý. Kurzy, které končí ve stejný den, mají kód
-          společný.
+        <p className="mt-3 max-w-[56ch] text-ink-2">
+          Jeden kód pro celý kurz. Po vybraném dni přestane platit sám. Do názvu nepište jména žáků.
         </p>
+        <NovyKurz dnes={dnes} nejpozdeji={nejpozdeji} vychozi={zaDni(90)} />
       </section>
-      <form action={odhlasit} className="mt-14">
-        <button type="submit" className="min-h-11 font-semibold underline decoration-line-strong decoration-2 underline-offset-4 hover:text-red">
-          Odhlásit
-        </button>
-      </form>
+
+      <section aria-labelledby="kurzy" className="mt-14">
+        <h2 id="kurzy" className="text-3xl font-extrabold tracking-tight">
+          Kurzy
+        </h2>
+        {seznam.length === 0 && <p className="mt-3 text-ink-2">Zatím tu žádný kurz není.</p>}
+        <ul className="mt-6 divide-y divide-line border-y-2 border-ink empty:hidden">
+          {seznam.map((k) => {
+            const kod = kodKurzu(k.id) ?? "";
+            return (
+              <RadekKurzu
+                key={k.id}
+                id={k.id}
+                nazev={k.nazev}
+                kod={kod}
+                platiDo={k.platiDo}
+                popis={k.zruseno ? "Zrušený" : k.platiDo < dnes ? `Skončil ${datum(k.platiDo)}` : `Platí do ${datum(k.platiDo)}`}
+                plati={plati(k)}
+                zruseno={k.zruseno}
+                dnes={dnes}
+                nejpozdeji={nejpozdeji}
+                zprava={`Dobrý den, videa ke kurzu najdete na ${SITE.url}/studovna. Váš kód je ${kod} a platí do ${datum(k.platiDo)}. Autoškola Krejčí`}
+              />
+            );
+          })}
+        </ul>
+      </section>
     </>
   );
 }

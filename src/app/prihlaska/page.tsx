@@ -51,7 +51,7 @@ export default async function Prihlaska() {
             {terminB.kratce}
           </p>
           <p className="mt-6 leading-relaxed text-white/80">
-            {terminB.znamy && "Přesné datum upřesníme. "}Nezávazně se přihlásit můžete už teď, ozveme se vám. {KURZY.prubezne}
+            {terminB.dovetek}Nezávazně se přihlásit můžete už teď, ozveme se vám. {KURZY.prubezne}
           </p>
         </div>
       </header>

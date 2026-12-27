@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { Logo } from "./logo";
 
 /**
@@ -9,8 +8,7 @@ import { Logo } from "./logo";
  * v Overpass (stejné písmo jako v logu) a tenká kóta bez popisků, které by v téhle
  * velikosti nešly přečíst. Vede na úvod; na úvodu stránka vyjede nahoru.
  */
-export function Znacka() {
-  const pathname = usePathname();
+export function Znacka({ pathname }: { pathname: string }) {
 
   return (
     <Link

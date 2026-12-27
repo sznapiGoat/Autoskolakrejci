@@ -7,7 +7,7 @@ import { AUTOSKOLA, JsonLd } from "@/components/json-ld";
 import { Meritko } from "@/components/meritko";
 import { cenaSkupiny, getCenik, kc, POPLATKY } from "@/lib/cenik";
 import { dotazy, obecneDotazy } from "@/lib/faq";
-import { getTerminB } from "@/lib/kurzy";
+import { getAktuality } from "@/lib/kurzy";
 import { KURZY, SITE } from "@/lib/site";
 import { skupina, SKUPINY } from "@/lib/skupiny";
 
@@ -51,7 +51,7 @@ const V_CENE = [
 const odkaz = "font-semibold text-ink underline decoration-red decoration-2 underline-offset-4 hover:text-red";
 
 export default async function Home() {
-  const [cenik, terminB] = await Promise.all([getCenik(), getTerminB()]);
+  const [cenik, { terminB, zprava }] = await Promise.all([getCenik(), getAktuality()]);
   const ceny = Object.fromEntries(SKUPINY.map((s) => [s.id, cenaSkupiny(cenik, s.id)]));
   const cenaB = ceny.b;
   // dotazy ke skupině B, obecné vložené před cenu kondičních jízd, ta je nejméně častá
@@ -209,9 +209,10 @@ export default async function Home() {
           <h2 id="aktualne" className="text-[clamp(2rem,4.2vw,3.4rem)] font-extrabold leading-[1.02] tracking-[-0.02em]">
             Aktuálně
           </h2>
+          {zprava && <p className="mt-6 max-w-[60ch] border-l-[3px] border-red pl-5 text-lg leading-relaxed font-semibold">{zprava}</p>}
           <dl className="mt-10 grid border-t-2 border-ink sm:grid-cols-2 lg:grid-cols-4">
             <Novinka nazev="Další kurz na auto (B)" hodnota={terminB.kratce}>
-              {terminB.znamy && "Přesné datum upřesníme. "}Nezávazně se můžete{" "}
+              {terminB.dovetek}Nezávazně se můžete{" "}
               <Link href="/prihlaska" className={odkaz}>
                 přihlásit už teď
               </Link>

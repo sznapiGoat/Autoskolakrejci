@@ -47,12 +47,11 @@ export const SITE = {
 } as const;
 
 /**
- * Další klasický kurz B, stav z rokr.cz k 30. 11. 2026. Při novém termínu přepsat všechny tři řádky.
+ * Další klasický kurz B, stav z rokr.cz k 30. 11. 2026. Jen záloha: termín se mění na /sprava/aktuality.
  * Po dni `platiDo` web termín sám schová a napíše „termín upřesníme“ (lib/kurzy.ts).
  */
 export const DALSI_KURZ_B = {
   kratce: "polovina března 2027",
-  veta: "Další klasický kurz skupiny B začne v polovině března 2027. Přesné datum upřesníme.",
   platiDo: "2027-03-20",
 } as const;
 

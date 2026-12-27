@@ -2,16 +2,31 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { NAV, SITE } from "@/lib/site";
 import { Znacka } from "./znacka";
 
 const odkazCls =
   "relative py-2 text-[0.95rem] font-semibold text-ink-2 transition-colors hover:text-ink aria-[current=page]:text-ink after:absolute after:inset-x-0 after:-bottom-[1px] after:h-[2px] after:origin-left after:scale-x-0 after:bg-red after:transition-transform aria-[current=page]:after:scale-x-100";
 
-/** Rovné menu bez rozbalování: všechny stránky jsou vidět hned, na každou stačí jeden klik. */
+/*
+  Adresa stránky se u /skupiny/[id] při obnově na serveru ještě neví. Bez Suspense by obnova
+  po uložení ve správě skončila chybou 500, takhle se pošle menu bez zvýraznění a doplní se hned po načtení.
+*/
 export function Hlavicka() {
-  const pathname = usePathname();
+  return (
+    <Suspense fallback={<Obsah pathname="" />}>
+      <SAdresou />
+    </Suspense>
+  );
+}
+
+function SAdresou() {
+  return <Obsah pathname={usePathname()} />;
+}
+
+/** Rovné menu bez rozbalování: všechny stránky jsou vidět hned, na každou stačí jeden klik. */
+function Obsah({ pathname }: { pathname: string }) {
   const [mobil, setMobil] = useState(false);
 
   // Po přechodu na jinou stránku menu zavřeme. Porovnáváme během renderu, ne v efektu.
@@ -34,7 +49,7 @@ export function Hlavicka() {
     <>
       <header className="sticky top-0 z-40 border-b border-line bg-paper">
         <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between px-4 md:h-[72px] md:px-8">
-          <Znacka />
+          <Znacka pathname={pathname} />
 
           <nav className="hidden items-center gap-5 lg:flex xl:gap-8" aria-label="Hlavní">
             {NAV.map((n) => (

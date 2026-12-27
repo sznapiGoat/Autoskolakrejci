@@ -25,22 +25,23 @@ Proměnné prostředí jsou potřeba jen pro studovnu a správu, viz níže.
 
 | Co | Kde | Jak se mění |
 | --- | --- | --- |
-| Ceník | `src/lib/cenik.ts` (`ZALOHA`, přepsáno z rokr.cz k 24. 8. 2026) | Ručně v kódu. Sanity (`wnd9n4sb`) se použije, jen když je v ní dokument `cenik` novější než `CENIK_V_REPU`. |
-| Termín dalšího kurzu B | `src/lib/site.ts`, konstanta `DALSI_KURZ_B` | Ručně, na webu se z ní skládá úvod, přihláška, kontakt i časté dotazy. Po dni `platiDo` se termín sám schová a web píše „termín upřesníme“. |
+| Ceník | Sanity, dokument `cenik` | Na `/sprava/cenik`. Když Sanity neodpoví, web použije `ZALOHA` v `src/lib/cenik.ts`. Po větší změně cen zálohu srovnat. Poplatky (`POPLATKY`) jsou jen v kódu. |
+| Termín dalšího kurzu B, zpráva na web | Sanity, dokument `aktuality` | Na `/sprava/aktuality`. Po vybraném dni text sám zmizí. Záloha termínu je `DALSI_KURZ_B` v `src/lib/site.ts`. |
+| Kurzy s kódy k videím | Sanity, dokumenty `kurz.*` | Na `/sprava`. |
 | Termíny školení | Moje autoškola, `src/lib/terminy.ts` | Samo. Načítají se na serveru z formuláře a obnovují se po hodině. |
 | Přihláška, studovna, přihláška na školení | iframy Moje autoškola (`rokr.moje-autoskola.cz`) | V systému Moje autoškola. |
 | Kontakty, úřední hodiny, místa školení | `src/lib/site.ts` | Ručně. |
 | Skupiny (věk, výcvik, fotky, nadpisy pro vyhledávání) | `src/lib/skupiny.ts` | Ručně. |
 | Siluety vozidel | `src/lib/tvary.ts` | Souřadnice v decimetrech. |
 
-Pozor: v Sanity jsou staré ceny z dubna 2026 a texty s rozbitou diakritikou (UTF-8 uložené jako windows-1250). Načítání to opravuje, ale zdroj je potřeba opravit, než se Sanity znovu začne používat.
+Sanity (`wnd9n4sb`) je jen úložiště za stránkou `/sprava`, do samotné Sanity nikdo nechodí. Čtení a zápis jsou v `src/lib/sanity.ts`. Dataset je veřejný, dokumenty s tečkou v názvu (`kurz.*`) ale bez tokenu nejdou přečíst. Dokumenty `homepage`, `announcement` a `galerie` jsou staré a web je nepoužívá.
 
 ## Videa ve studovně (ukázka)
 
 Žák zadá na `/studovna` kód kurzu a otevře se mu `/studovna/videa`. Kód se ověřuje při každém načtení (`src/lib/kody-kurzu.ts`), po dni `platiDo` přestane platit sám.
 
-- **Kódy** vytváří autoškola na `/sprava` po zadání hesla, stačí vybrat datum konce. Kód v sobě nese datum a podpis, nikam se neukládá. Stejné datum dá stejný kód, jednotlivý kód nejde zrušit.
-- **Proměnné prostředí** (Vercel, místně `.env.local`): `STUDOVNA_TAJEMSTVI` podepisuje kódy, jeho změna zruší všechny kódy. `SPRAVA_HESLO` je heslo do správy.
+- **Kódy** vytváří autoškola na `/sprava` po zadání hesla. Každý kurz má vlastní kód, jde zvlášť prodloužit, zrušit i obnovit. V Sanity je jen označení kurzu, název, datum a jestli je zrušený. Celý kód tam není, web ho dopočítá z označení a tajného klíče.
+- **Proměnné prostředí** (Vercel, místně `.env.local`): `STUDOVNA_TAJEMSTVI` podepisuje kódy, jeho změna zruší všechny kódy. `SPRAVA_HESLO` je heslo do správy. `SANITY_TOKEN` (role editor) čte kurzy a zapisuje změny ze správy.
 - **Ukázkové kódy** `UKAZKA` (platí) a `STARY-KURZ` (skončil) fungují jen mimo rokr.cz.
 - **Témata** v `src/lib/videa.ts` jsou návrh, všechna přehrávají `videa-ukazka/zkusebni-video.mp4`. Skutečná videa do repozitáře nepatří, půjdou z externího úložiště přes odkazy s omezenou platností.
 
