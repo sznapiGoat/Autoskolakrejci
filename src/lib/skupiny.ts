@@ -30,7 +30,7 @@ export type Skupina = {
   fotky: { src: string; alt: string }[];
 };
 
-// Seřazeno podle délky vozidla, v tomhle pořadí jsou na úvodu i na stránce Skupiny.
+// Seřazeno podle délky vozidla, v tomhle pořadí je projíždí měřítko na homepage.
 export const SKUPINY: Skupina[] = [
   {
     id: "b",
