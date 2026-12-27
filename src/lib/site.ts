@@ -47,13 +47,13 @@ export const SITE = {
 } as const;
 
 /**
- * Další klasický kurz B, stav z rokr.cz k 4. 9. 2026. Při novém termínu přepsat všechny tři řádky.
+ * Další klasický kurz B, stav z rokr.cz k 30. 11. 2026. Při novém termínu přepsat všechny tři řádky.
  * Po dni `platiDo` web termín sám schová a napíše „termín upřesníme“ (lib/kurzy.ts).
  */
 export const DALSI_KURZ_B = {
-  kratce: "polovina prosince 2026",
-  veta: "Další klasický kurz skupiny B začne v polovině prosince 2026. Přesné datum upřesníme.",
-  platiDo: "2026-12-20",
+  kratce: "polovina března 2027",
+  veta: "Další klasický kurz skupiny B začne v polovině března 2027. Přesné datum upřesníme.",
+  platiDo: "2027-03-20",
 } as const;
 
 export const KURZY = {
@@ -87,5 +87,6 @@ export const NAV = [
   { href: "/cenik", label: "Ceník" },
   { href: "/skoleni-ridicu", label: "Školení řidičů" },
   { href: "/studovna", label: "Studovna" },
+  { href: "/o-autoskole", label: "O nás" },
   { href: "/kontakt", label: "Kontakt" },
 ] as const;

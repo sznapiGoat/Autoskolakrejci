@@ -29,6 +29,7 @@ Proměnné prostředí nejsou potřeba.
 | Termín dalšího kurzu B | `src/lib/site.ts`, konstanta `DALSI_KURZ_B` | Ručně, na webu se z ní skládá úvod, přihláška, kontakt i časté dotazy. Po dni `platiDo` se termín sám schová a web píše „termín upřesníme“. |
 | Termíny školení | Moje autoškola, `src/lib/terminy.ts` | Samo. Načítají se na serveru z formuláře a obnovují se po hodině. |
 | Přihláška, studovna, přihláška na školení | iframy Moje autoškola (`rokr.moje-autoskola.cz`) | V systému Moje autoškola. |
+| Aktuálně na úvodu | `src/app/page.tsx`, texty z `src/lib/site.ts` a `kurzy.ts` | Termín B se přepíše sám podle `DALSI_KURZ_B`. |
 | Kontakty, úřední hodiny, místa školení | `src/lib/site.ts` | Ručně. |
 | Skupiny (věk, výcvik, fotky, nadpisy pro vyhledávání) | `src/lib/skupiny.ts` | Ručně. |
 | Siluety vozidel | `src/lib/tvary.ts` | Souřadnice v decimetrech. |
@@ -50,7 +51,7 @@ Fotka je v `src/components/hero-foto.tsx`, objekt `FOTKA`. Po výměně stačí 
 
 ```
 src/app/              stránky (/, /skupiny, /skupiny/[id], /cenik, /prihlaska, /skoleni-ridicu, /studovna, /kontakt, /o-autoskole)
-src/components/       meritko.tsx (scrollované měřítko), hero-foto.tsx, vozidla.tsx, cesta.tsx, galerie.tsx, …
+src/components/       hero-foto.tsx, vozidla.tsx, cesta.tsx, galerie.tsx, …
 src/lib/              data a načítání (cenik, terminy, skupiny, site, faq, og, tvary)
 public/foto/          fotky vozového parku a učebny
 public/soubory/       PDF přihláška a lékařský posudek

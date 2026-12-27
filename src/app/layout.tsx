@@ -5,10 +5,7 @@ import localFont from "next/font/local";
 import { Hlavicka } from "@/components/hlavicka";
 import { Lista } from "@/components/lista";
 import { Paticka } from "@/components/paticka";
-import { cenaSkupiny, getCenik } from "@/lib/cenik";
-import { getTerminB } from "@/lib/kurzy";
 import { INDEXOVAT, SITE } from "@/lib/site";
-import { SKUPINY } from "@/lib/skupiny";
 import "./globals.css";
 
 const overpass = Overpass({
@@ -60,15 +57,12 @@ export const viewport: Viewport = {
   themeColor: "#f4f5f7",
 };
 
-export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const [cenik, terminB] = await Promise.all([getCenik(), getTerminB()]);
-  const ceny = Object.fromEntries(SKUPINY.map((s) => [s.id, cenaSkupiny(cenik, s.id)]));
-
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="cs" className={`${overpass.variable} ${atkinson.variable} ${cislice.variable} ${overpassMono.variable} antialiased`}>
       <body className="flex min-h-svh flex-col">
         <Lista />
-        <Hlavicka ceny={ceny} pristiB={terminB.kratce} />
+        <Hlavicka />
         <main className="flex-1">{children}</main>
         <Paticka />
         {/* návštěvnost bez cookies, proto bez cookie lišty */}

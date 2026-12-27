@@ -46,7 +46,7 @@ export function Paticka() {
           <nav aria-label="Patička">
             <h2 className="font-mono text-xs text-white/50">Stránky</h2>
             <ul className="mt-3 space-y-2">
-              {[...NAV, { href: "/prihlaska", label: "Přihláška" }, { href: "/o-autoskole", label: "O autoškole" }].map((n) => (
+              {[...NAV, { href: "/prihlaska", label: "Přihláška" }].map((n) => (
                 <li key={n.href}>
                   <Link href={n.href} className="text-white/80 hover:text-white">
                     {n.label}
