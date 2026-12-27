@@ -90,14 +90,16 @@ export default async function Prihlaska() {
             <div className="mt-6 flex flex-col gap-2">
               <a
                 href="/soubory/zadost-dle-284-2013.pdf"
-                download
+                target="_blank"
+                rel="noopener"
                 className="flex items-baseline justify-between border-y border-line py-4 font-bold hover:text-red"
               >
                 Přihláška <span className="font-mono text-xs font-normal text-muted">PDF</span>
               </a>
               <a
                 href="/soubory/posudek-dle-271-2015.pdf"
-                download
+                target="_blank"
+                rel="noopener"
                 className="-mt-2 flex items-baseline justify-between border-b border-line py-4 font-bold hover:text-red"
               >
                 Lékařský posudek <span className="font-mono text-xs font-normal text-muted">PDF</span>

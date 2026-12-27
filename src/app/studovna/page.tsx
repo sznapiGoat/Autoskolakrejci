@@ -67,7 +67,7 @@ export default function Studovna() {
               <ul className="mt-2 divide-y divide-line border-y border-line">
                 {g.polozky.map(([nazev, href, popis]) => (
                   <li key={href}>
-                    <a href={href} rel="noopener" className="block py-3 hover:text-red">
+                    <a href={href} target="_blank" rel="noopener" className="block py-3 hover:text-red">
                       <span className="font-semibold">{nazev}</span>
                       {popis && <span className="block text-sm text-muted">{popis}</span>}
                     </a>

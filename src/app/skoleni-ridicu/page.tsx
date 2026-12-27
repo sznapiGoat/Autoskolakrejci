@@ -130,7 +130,7 @@ export default async function Skoleni() {
         </ul>
         <p className="mt-10 text-sm text-muted">
           Podrobnosti upravuje{" "}
-          <a href="https://www.zakonyprolidi.cz/cs/2000-247" className="underline underline-offset-2 hover:text-ink" rel="noopener">
+          <a href="https://www.zakonyprolidi.cz/cs/2000-247" className="underline underline-offset-2 hover:text-ink" target="_blank" rel="noopener">
             zákon č. 247/2000 Sb.
           </a>
         </p>

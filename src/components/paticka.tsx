@@ -23,7 +23,7 @@ export function Paticka() {
               <br />
               {SITE.office.city}
             </p>
-            <a href={SITE.office.map} className="mt-2 inline-block text-white/65 underline underline-offset-4 hover:text-white">
+            <a href={SITE.office.map} target="_blank" rel="noopener" className="mt-2 inline-block text-white/65 underline underline-offset-4 hover:text-white">
               Otevřít v Mapy.cz
             </a>
           </div>

@@ -34,7 +34,7 @@ export function MojeFrame({ src, title, vyska, line = false }: { src: string; ti
       <Script src={SITE.moje.resizer} strategy="lazyOnload" onLoad={zmen} />
       <p className="mt-3 text-sm text-muted">
         Formulář běží v systému{" "}
-        <a href="https://www.moje-autoskola.cz" className="underline underline-offset-2 hover:text-ink" rel="noopener">
+        <a href="https://www.moje-autoskola.cz" className="underline underline-offset-2 hover:text-ink" target="_blank" rel="noopener">
           Moje autoškola
         </a>
         , přes který autoškola eviduje žáky a plánuje jízdy.

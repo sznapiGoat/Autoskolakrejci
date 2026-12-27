@@ -46,7 +46,7 @@ export function Mapa({
       >
         Zobrazit mapu
       </button>
-      <a href={odkaz} rel="noopener" className="text-sm text-ink-2 underline underline-offset-4 hover:text-red">
+      <a href={odkaz} target="_blank" rel="noopener" className="text-sm text-ink-2 underline underline-offset-4 hover:text-red">
         nebo otevřít v Mapy.cz
       </a>
       <p className="max-w-[30ch] text-xs text-muted">Mapa se načte ze serverů Seznamu, který při tom ukládá cookies.</p>
