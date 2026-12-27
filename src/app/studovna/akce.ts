@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { datum } from "@/lib/format";
 import { COOKIE_KURZU, overKod } from "@/lib/kody-kurzu";
+import { pockej } from "@/lib/podpis";
 import { SITE } from "@/lib/site";
 
 export type StavKodu = { chyba: string; zadano: string } | null;
@@ -16,7 +17,7 @@ export async function otevritKurz(_: StavKodu, data: FormData): Promise<StavKodu
   const o = overKod(zadano);
   if (o.stav !== "plati") {
     // zpomalí zkoušení kódů naslepo
-    await new Promise((r) => setTimeout(r, 700));
+    await pockej(700);
     return {
       chyba:
         o.stav === "skoncil"
@@ -31,7 +32,8 @@ export async function otevritKurz(_: StavKodu, data: FormData): Promise<StavKodu
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
     path: "/studovna",
-    maxAge: 60 * 60 * 24 * 120,
+    // o den déle než kurz, konec stejně hlídá server
+    expires: new Date(Date.parse(o.kurz.platiDo) + 2 * 86_400_000),
   });
   redirect("/studovna/videa");
 }

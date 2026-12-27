@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { MojeFrame } from "@/components/moje-frame";
 import { StudovnaKod } from "@/components/studovna-kod";
+import { datum } from "@/lib/format";
 import { prihlasenyKurz } from "@/lib/kody-kurzu";
 import { SITE } from "@/lib/site";
 
@@ -114,7 +115,7 @@ async function VstupDoVidei() {
       >
         Otevřít videa
       </Link>
-      <span className="text-ink-2">{kurz.nazev}</span>
+      <span className="text-ink-2">Přístup do {datum(kurz.platiDo)}</span>
     </p>
   );
 }

@@ -19,7 +19,7 @@ npm run dev     # http://localhost:3000
 npm run build
 ```
 
-Proměnné prostředí jsou potřeba jen pro videa ve studovně, viz níže.
+Proměnné prostředí jsou potřeba jen pro studovnu a správu, viz níže.
 
 ## Odkud se berou data
 
@@ -39,7 +39,8 @@ Pozor: v Sanity jsou staré ceny z dubna 2026 a texty s rozbitou diakritikou (UT
 
 Žák zadá na `/studovna` kód kurzu a otevře se mu `/studovna/videa`. Kód se ověřuje při každém načtení (`src/lib/kody-kurzu.ts`), po dni `platiDo` přestane platit sám.
 
-- **Skutečné kódy** jen v proměnné `KODY_KURZU` ve Vercelu, nikdy v repozitáři: `[{"kod":"…","nazev":"…","platiDo":"RRRR-MM-DD"}]`.
+- **Kódy** vytváří autoškola na `/sprava` po zadání hesla, stačí vybrat datum konce. Kód v sobě nese datum a podpis, nikam se neukládá. Stejné datum dá stejný kód, jednotlivý kód nejde zrušit.
+- **Proměnné prostředí** (Vercel, místně `.env.local`): `STUDOVNA_TAJEMSTVI` podepisuje kódy, jeho změna zruší všechny kódy. `SPRAVA_HESLO` je heslo do správy.
 - **Ukázkové kódy** `UKAZKA` (platí) a `STARY-KURZ` (skončil) fungují jen mimo rokr.cz.
 - **Témata** v `src/lib/videa.ts` jsou návrh, všechna přehrávají `videa-ukazka/zkusebni-video.mp4`. Skutečná videa do repozitáře nepatří, půjdou z externího úložiště přes odkazy s omezenou platností.
 

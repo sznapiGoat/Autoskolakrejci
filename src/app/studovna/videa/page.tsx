@@ -31,7 +31,7 @@ async function Obsah() {
     <>
       <div className="mt-4 mb-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 md:mb-10">
         <p className="text-ink-2">
-          <span className="font-bold text-ink">{kurz.nazev}</span>, přístup do {datum(kurz.platiDo)}. Témata i video jsou zatím
+          <span className="font-bold text-ink">Přístup do {datum(kurz.platiDo)}.</span> Témata i video jsou zatím
           ukázka.
         </p>
         <form action={zavritKurz}>
