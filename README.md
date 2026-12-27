@@ -19,7 +19,7 @@ npm run dev     # http://localhost:3000
 npm run build
 ```
 
-Proměnné prostředí nejsou potřeba.
+Proměnné prostředí jsou potřeba jen pro videa ve studovně, viz níže.
 
 ## Odkud se berou data
 
@@ -34,6 +34,14 @@ Proměnné prostředí nejsou potřeba.
 | Siluety vozidel | `src/lib/tvary.ts` | Souřadnice v decimetrech. |
 
 Pozor: v Sanity jsou staré ceny z dubna 2026 a texty s rozbitou diakritikou (UTF-8 uložené jako windows-1250). Načítání to opravuje, ale zdroj je potřeba opravit, než se Sanity znovu začne používat.
+
+## Videa ve studovně (ukázka)
+
+Žák zadá na `/studovna` kód kurzu a otevře se mu `/studovna/videa`. Kód se ověřuje při každém načtení (`src/lib/kody-kurzu.ts`), po dni `platiDo` přestane platit sám.
+
+- **Skutečné kódy** jen v proměnné `KODY_KURZU` ve Vercelu, nikdy v repozitáři: `[{"kod":"…","nazev":"…","platiDo":"RRRR-MM-DD"}]`.
+- **Ukázkové kódy** `UKAZKA` (platí) a `STARY-KURZ` (skončil) fungují jen mimo rokr.cz.
+- **Témata** v `src/lib/videa.ts` jsou návrh, všechna přehrávají `videa-ukazka/zkusebni-video.mp4`. Skutečná videa do repozitáře nepatří, půjdou z externího úložiště přes odkazy s omezenou platností.
 
 ## Výměna fotky v hero
 

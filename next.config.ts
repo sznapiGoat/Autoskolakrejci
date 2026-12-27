@@ -19,6 +19,8 @@ const nextConfig: NextConfig = {
     return STARY_WEB.map(([source, destination]) => ({ source, destination, permanent: true }));
   },
   partialPrefetching: true,
+  // zkušební video leží schválně mimo public, na server se musí přibalit ručně
+  outputFileTracingIncludes: { "/studovna/video/*": ["./videa-ukazka/*"] },
   turbopack: {
     // V domovské složce leží jiný package-lock.json, bez tohohle by ho Next bral jako kořen.
     root: path.join(__dirname),
